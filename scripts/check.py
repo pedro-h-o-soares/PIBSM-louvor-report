@@ -206,8 +206,11 @@ def node_norm(m):
 
 
 FIRST, LAST = SUN[0]["date"], SUN[-1]["date"]
+ORC_FROM, ORC_TO = "2026-08-09", "2026-11-29"
 CASES = {
     "defaults": {"from": FIRST, "to": LAST},
+    # período dos arquivos de oráculo (regressão c); fixo para não mudar quando novos domingos entram
+    "oraculo": {"from": ORC_FROM, "to": ORC_TO},
     "nov": {"from": "2026-11-01", "to": "2026-11-29"},
     "vocal": {"from": FIRST, "to": LAST, "team": "Vocal"},
     "banda_pos": {"from": FIRST, "to": LAST, "team": "Banda", "pos": ["MD", "Violão"]},
@@ -286,7 +289,7 @@ if (ORACLE / "data_songs.json").exists():
     EV = json.loads((ORACLE / "data_events.json").read_text(encoding="utf-8"))
     TJ = json.loads((ORACLE / "data_teams.json").read_text(encoding="utf-8"))
     days = [iso(d) for d in SJ["days"]]
-    M = NODE["defaults"]
+    M = NODE["oraculo"]
     if [d["date"] for d in M["days"]] != days:
         bad("oracle", "domingos")
     # músicas por domingo e por música
@@ -349,13 +352,18 @@ if (ORACLE / "data_songs.json").exists():
     if M["kpi"] != exp_kpi:
         bad("oracle", "kpi", M["kpi"])
     tm = {t["short"]: t for t in M["teams"]}
+    # Roster é um retrato atual (raw/teams.json), sem data de entrada: Jhonatas Almeida entrou no Banda depois de 29/11,
+    # então para o Banda a comparação de membros e de "tocou sem ser membro" não se aplica a este período. Pulada e avisada.
+    ROSTER_SKIP = {"Banda": "Jhonatas Almeida entrou no time depois de 29/11 (roster atual sem data de entrada)"}
     for tn, t in TJ["teams"].items():
-        if tm[tn]["notScheduled"] != sorted(t["not_scheduled"]) or tm[tn]["schedNotMember"] != sorted(t["scheduled_not_member"]):
+        skip = tn in ROSTER_SKIP
+        if tm[tn]["notScheduled"] != sorted(t["not_scheduled"]) or (not skip and tm[tn]["schedNotMember"] != sorted(t["scheduled_not_member"])):
             bad("oracle", "times", tn, tm[tn]["notScheduled"], tm[tn]["schedNotMember"])
-        if sorted(m["name"] for m in tm[tn]["members"]) != sorted(t["members"]):
+        if not skip and sorted(m["name"] for m in tm[tn]["members"]) != sorted(t["members"]):
             bad("oracle", "membros", tn)
-    if tm["Banda"]["notScheduled"] != ["Brayan Smith"] or tm["Vocal"]["notScheduled"] != ["Pollyanna Sá", "Rafael Ribeiro"] \
-            or tm["Banda"]["schedNotMember"] != ["Jhonatas Almeida"]:
+    for tn, why in ROSTER_SKIP.items():
+        print(f"(c) pulado para {tn} (membros e não membros tocados): {why}")
+    if tm["Banda"]["notScheduled"] != ["Brayan Smith"] or tm["Vocal"]["notScheduled"] != ["Pollyanna Sá", "Rafael Ribeiro"]:
         bad("oracle", "times (valores esperados)")
     if data["teams_without_members"] != TJ["note_empty_teams"]:
         bad("oracle", "times sem membros")
