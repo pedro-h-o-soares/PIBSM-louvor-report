@@ -2,118 +2,160 @@
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>Escala do Louvor - Culto de Domingo</title>
+<meta name="theme-color" content="#1E5E2B">
+<title>Louvor PIBSM — escalas e músicas</title>
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head><body>
-<header><h1>Escala do Louvor - Culto de Domingo</h1><div class="sub" id="range"></div></header>
 
-<div id="status" class="status" role="status" aria-live="polite">Carregando dados…</div>
-<noscript><p class="status">Este relatório precisa de JavaScript para ser exibido.</p></noscript>
+<div class="topbar" id="topbar" hidden>
+<div class="topbar-in">
+<img src="assets/logo.png" alt="" width="32" height="32">
+<div class="topbar-sum" id="tbsum"></div>
+<button type="button" id="tbfilters">Filtros</button>
+</div>
+</div>
+
+<header class="band">
+<div class="band-in">
+<div class="brand">
+<img class="logo" src="assets/logo.png" alt="Logo PIBSM" width="64" height="64">
+<div>
+<div class="eyebrow">PIBSM · MINISTÉRIO DE LOUVOR</div>
+<h1>Escalas e músicas do Culto de Domingo</h1>
+</div>
+</div>
+<div class="upd" id="upd"></div>
+</div>
+</header>
+
+<div class="wrap">
+<div id="status" class="status card" role="status" aria-live="polite">Carregando dados…</div>
+<noscript><p class="status card">Este relatório precisa de JavaScript para ser exibido.</p></noscript>
 
 <div id="app" hidden>
-<section class="filters" id="filters" aria-label="Filtros do relatório">
+<section class="filters card" id="filters" aria-label="Filtros do relatório">
 <div class="fbar">
-<button type="button" id="ftoggle" class="ftoggle" aria-expanded="false" aria-controls="fpanel">Filtros <span class="pill" id="fcount" hidden></span></button>
-<div class="fsum" id="fsummary" aria-live="polite"></div>
-<button type="button" id="fclear" class="fclear">Limpar filtros</button>
+<button type="button" id="ftoggle" class="ftoggle" aria-expanded="false" aria-controls="fpanel"><span id="ftlabel">Filtros</span></button>
+<div class="fsum" id="fsummary"></div>
+<button type="button" id="fclear2" class="fclear">Limpar filtros</button>
 </div>
 <div class="fpanel" id="fpanel">
-<div class="frow">
-<div class="fg half"><label for="ffrom">De</label><select id="ffrom"></select></div>
-<div class="fg half"><label for="fto">Até</label><select id="fto"></select></div>
-<div class="fg"><span class="fl" id="lpre">Período rápido</span><div class="seg" role="group" aria-labelledby="lpre" id="fpre">
-<button type="button" data-preset="tudo" aria-pressed="false">Tudo</button><button type="button" data-preset="mes" aria-pressed="false">Último mês</button><button type="button" data-preset="3m" aria-pressed="false">Últimos 3 meses</button><button type="button" data-preset="ano" aria-pressed="false">Ano atual</button>
+<div class="fg"><span class="fl" id="lpre">Período</span>
+<div class="seg" role="group" aria-labelledby="lpre" id="fpre">
+<button type="button" data-preset="tudo" aria-pressed="false">Tudo</button><button type="button" data-preset="mes" aria-pressed="false">Último mês</button><button type="button" data-preset="3m" aria-pressed="false">3 meses</button><button type="button" data-preset="ano" aria-pressed="false">Ano atual</button>
 </div></div>
-</div>
-<div class="frow">
-<div class="fg"><span class="fl" id="lteam">Time</span><div class="seg" role="group" aria-labelledby="lteam" id="fteam">
+<div class="fg"><span class="fl" id="lrange">Intervalo</span>
+<button type="button" class="fbtn" id="frbtn" aria-expanded="false" aria-controls="frange" aria-labelledby="lrange frtext"><span id="frtext"></span><span class="chev" aria-hidden="true">▾</span></button></div>
+<div class="fg"><span class="fl" id="lteam">Time</span>
+<div class="seg" role="group" aria-labelledby="lteam" id="fteam">
 <button type="button" data-team="Todos" aria-pressed="true">Todos</button><button type="button" data-team="Banda" aria-pressed="false">Banda</button><button type="button" data-team="Vocal" aria-pressed="false">Vocal</button>
 </div></div>
-<div class="fg"><label for="fq">Pessoa</label><input id="fq" type="search" placeholder="Buscar pessoa" autocomplete="off" maxlength="60"></div>
+<div class="fg grow"><label class="fl" for="fq">Pessoa</label><input id="fq" type="search" placeholder="Buscar pelo nome" autocomplete="off" maxlength="60"></div>
+<div class="fg"><span class="fl" id="lposb">Posições</span>
+<button type="button" class="fbtn" id="fpbtn" aria-expanded="false" aria-controls="fposbox"><span id="fptext">Posições: todas</span><span class="chev" aria-hidden="true">▾</span></button></div>
 <label class="chk"><input type="checkbox" id="fpend" checked> Contar pendentes (?)</label>
+<button type="button" id="fclear" class="fclear">Limpar filtros</button>
+<div class="frange" id="frange" hidden>
+<div class="fg half"><label class="fl" for="ffrom">De</label><select id="ffrom"></select></div>
+<div class="fg half"><label class="fl" for="fto">Até</label><select id="fto"></select></div>
 </div>
-<div class="frow"><div class="fg grow"><span class="fl" id="lpos">Posição <span class="fhint">(nenhuma marcada = todas)</span></span><div class="fchips" id="fpos" role="group" aria-labelledby="lpos"></div></div></div>
+<div class="fposbox" id="fposbox" hidden><span class="fl" id="lpos">Posição <span class="fhint">(nenhuma marcada = todas)</span></span><div class="fchips" id="fpos" role="group" aria-labelledby="lpos"></div></div>
 </div>
 </section>
 
-<main>
-<section><div class="kpis" id="kpis"></div><div class="note" id="nodata"></div></section>
+<section class="kpis" id="kpis" aria-label="Resumo"></section>
 
-<nav class="tabs main" role="tablist" aria-label="Seções do relatório">
+<nav class="tabs" role="tablist" aria-label="Seções do relatório">
 <button type="button" role="tab" id="t-pessoas" aria-controls="pn-pessoas" aria-selected="true">Pessoas</button>
 <button type="button" role="tab" id="t-musicas" aria-controls="pn-musicas" aria-selected="false" tabindex="-1">Músicas</button>
 <button type="button" role="tab" id="t-times" aria-controls="pn-times" aria-selected="false" tabindex="-1">Times</button>
 </nav>
 
+<main>
 <div role="tabpanel" class="tabpanel" id="pn-pessoas" aria-labelledby="t-pessoas">
-<div class="tabs sub" role="tablist" aria-label="Pessoas">
-<button type="button" role="tab" id="t-pp" aria-controls="pn-pp" aria-selected="true">Por pessoa e posição</button>
-<button type="button" role="tab" id="t-ptot" aria-controls="pn-ptot" aria-selected="false" tabindex="-1">Total por pessoa</button>
-<button type="button" role="tab" id="t-pmap" aria-controls="pn-pmap" aria-selected="false" tabindex="-1">Mapa</button>
-<button type="button" role="tab" id="t-pseq" aria-controls="pn-pseq" aria-selected="false" tabindex="-1">Sequências</button>
-<button type="button" role="tab" id="t-ptab" aria-controls="pn-ptab" aria-selected="false" tabindex="-1">Tabela</button>
-</div>
-<div role="tabpanel" class="tabpanel" id="pn-pp" aria-labelledby="t-pp">
-<h3>Visão geral agrupada</h3>
-<div class="card"><h3>Escalas por pessoa e posição</h3>
-<div class="seg" role="group" aria-label="Agrupar escalas por"><button type="button" id="vpes" aria-pressed="true">Por pessoa</button><button type="button" id="vpos" aria-pressed="false">Por posição</button></div>
-<div class="note" id="vnote"></div>
+<div class="grid">
+<section class="card c-top" aria-labelledby="h-top">
+<div class="ch"><h2 id="h-top">Quem mais serviu</h2><span class="subt" id="vsub">escalas no período, por posição</span>
+<div class="seg small" role="group" aria-label="Agrupar escalas por"><button type="button" id="vpes" aria-pressed="true">Por pessoa</button><button type="button" id="vpos" aria-pressed="false">Por posição</button></div></div>
 <div class="legend" id="plegend"></div>
-<div class="bars" id="pbars" style="max-height:640px"></div><div class="bars" id="gbars" style="max-height:640px" hidden></div></div>
-</div>
-<div role="tabpanel" class="tabpanel" id="pn-ptot" aria-labelledby="t-ptot" hidden>
-<div class="card"><h3>Total de escalas por pessoa (empilhado por posição)</h3><div class="note">Comprimento = total de escalas somando todas as posições (não domingos distintos).</div><div class="legend" id="slegend"></div><div class="bars" id="stk"></div></div>
-</div>
-<div role="tabpanel" class="tabpanel" id="pn-pmap" aria-labelledby="t-pmap" hidden>
-<h3>Mapa: pessoas por domingo</h3>
-<div class="legend"><span><s style="background:var(--ok)"></s>Escalado (S)</span><span><s style="background:var(--ss)"></s>2 = duas posições no dia</span><span><s style="background:repeating-linear-gradient(45deg,#d0d4de,#d0d4de 3px,#fff 3px,#fff 6px)"></s>? pendente</span><span style="color:var(--no)"><b>x</b> recusa (N)</span><span><s style="background:var(--seq)"></s>Em sequência (2+ domingos seguidos)</span></div>
-<div class="hm" id="phm"></div>
-</div>
-<div role="tabpanel" class="tabpanel" id="pn-pseq" aria-labelledby="t-pseq" hidden>
+<div class="plist" id="pbars"></div>
+<div class="plist" id="gbars" hidden></div>
+<button type="button" class="btn-o" id="pmore" aria-expanded="false" hidden></button>
+</section>
+
+<section class="card c-pos" aria-labelledby="h-pos">
+<h2 id="h-pos">Por posição</h2>
+<p class="subt" id="ptnote">Toque em uma posição para filtrar.</p>
+<div class="ptiles" id="ptiles"></div>
+</section>
+
+<section class="card full" aria-labelledby="h-hm">
+<div class="ch"><h2 id="h-hm">Domingo a domingo</h2>
+<div class="legend lg2">
+<span><s style="background:var(--lt)"></s>Escalado</span>
+<span><s style="background:var(--g)"></s>Domingos seguidos</span>
+<span><s class="hatch"></s>Só “?”</span>
+<span class="redt"><b>×</b> Só recusa (N)</span>
+<span><b>2</b> Duas posições</span>
+</div></div>
+<div class="hmw" id="phm"></div>
+</section>
+
+<details class="card det full" id="pdet">
+<summary><span>Detalhes</span><span class="subt">tabelas e sequências por pessoa</span></summary>
+<h3>Escalas por pessoa e posição</h3><div id="ptab"></div>
 <h3>Sequências de pessoas (2+ domingos seguidos)</h3><div id="pqtab"></div>
-</div>
-<div role="tabpanel" class="tabpanel" id="pn-ptab" aria-labelledby="t-ptab" hidden>
-<h3>Tabela de pessoas por posição</h3><div id="ptab"></div>
+</details>
 </div>
 </div>
 
 <div role="tabpanel" class="tabpanel" id="pn-musicas" aria-labelledby="t-musicas" hidden>
-<div class="note hint">Filtros de pessoas (time, posição, pessoa, pendentes) não se aplicam às músicas; apenas o período.</div>
-<div class="tabs sub" role="tablist" aria-label="Músicas">
-<button type="button" role="tab" id="t-mbar" aria-controls="pn-mbar" aria-selected="true">Vezes tocadas</button>
-<button type="button" role="tab" id="t-mdom" aria-controls="pn-mdom" aria-selected="false" tabindex="-1">Por domingo</button>
-<button type="button" role="tab" id="t-mtab" aria-controls="pn-mtab" aria-selected="false" tabindex="-1">Tabela</button>
-<button type="button" role="tab" id="t-mseq" aria-controls="pn-mseq" aria-selected="false" tabindex="-1">Sequências</button>
-<button type="button" role="tab" id="t-mmap" aria-controls="pn-mmap" aria-selected="false" tabindex="-1">Mapa</button>
-</div>
-<div role="tabpanel" class="tabpanel" id="pn-mbar" aria-labelledby="t-mbar">
-<div class="card"><h3>Vezes tocadas por música</h3>
-<div class="legend"><span><s style="background:var(--top)"></s>Mais repetidas</span><span><s style="background:var(--low)"></s>Tocadas só 1 vez</span><span><s style="background:var(--base)"></s>Demais</span><span><s style="background:var(--red)"></s>Em vermelho: música não cadastrada no Planning (lançada como texto)</span></div>
-<div class="bars" id="sbars"></div></div>
-</div>
-<div role="tabpanel" class="tabpanel" id="pn-mdom" aria-labelledby="t-mdom" hidden>
-<div class="card"><h3>Músicas por domingo</h3><div class="col" id="spd"></div><div class="evl" id="evl"></div></div>
-</div>
-<div role="tabpanel" class="tabpanel" id="pn-mtab" aria-labelledby="t-mtab" hidden>
+<p class="note hint">Filtros de pessoas (time, posição, pessoa, pendentes) não se aplicam às músicas; apenas o período.</p>
+<div class="grid">
+<section class="card full" aria-labelledby="h-spd">
+<div class="ch"><h2 id="h-spd">Músicas por domingo</h2>
+<span class="legend lg2"><span><s style="background:var(--gold)"></s>Culto com evento especial</span></span></div>
+<div class="colw"><div class="cols" id="spd"></div></div>
+<ul class="evl" id="evl"></ul>
+</section>
+
+<section class="card c-top" aria-labelledby="h-top10">
+<h2 id="h-top10">Mais tocadas</h2>
+<ol class="slist" id="sbars"></ol>
+<p class="subt" id="sstat"></p>
+<button type="button" class="btn-o" id="smore" aria-expanded="false" hidden>Ver todas as músicas</button>
+</section>
+
+<section class="card c-pos" aria-labelledby="h-unreg">
+<h2 id="h-unreg">Não cadastradas no Planning</h2>
+<p class="subt">Lançadas como texto na ordem do culto.</p>
+<div class="chips" id="unreg"></div>
+</section>
+
+<details class="card det full" id="sdet">
+<summary><span>Detalhes</span><span class="subt">tabela, sequências e mapa das músicas</span></summary>
 <h3>Tabela de músicas</h3><div id="stab"></div>
-</div>
-<div role="tabpanel" class="tabpanel" id="pn-mseq" aria-labelledby="t-mseq" hidden>
-<h3>Sequências (2+ domingos seguidos)</h3>
-<div id="qtab"></div>
-</div>
-<div role="tabpanel" class="tabpanel" id="pn-mmap" aria-labelledby="t-mmap" hidden>
+<h3>Sequências (2+ domingos seguidos)</h3><div id="qtab"></div>
 <h3>Mapa: músicas por domingo</h3>
-<div class="legend"><span><s style="background:var(--base)"></s>Tocada</span><span><s style="background:var(--seq)"></s>Em sequência (2+ domingos seguidos)</span></div>
-<div class="hm" id="shm"></div>
+<div class="legend lg2"><span><s style="background:var(--lt)"></s>Tocada</span><span><s style="background:var(--g)"></s>Em sequência (2+ domingos seguidos)</span></div>
+<div class="hmw" id="shm"></div>
+</details>
 </div>
 </div>
 
 <div role="tabpanel" class="tabpanel" id="pn-times" aria-labelledby="t-times" hidden>
-<div id="teams"></div>
-<div class="tnote" id="tnotes"></div>
+<div class="tgrid" id="teams"></div>
+<p class="note" id="tnotes"></p>
 </div>
 </main>
+
 <footer id="foot"></footer>
+</div>
 </div>
 <script src="compute.js"></script>
 <script src="app.js"></script>
