@@ -4,38 +4,70 @@ Procedimento para a sessão agendada do Claude (ferramentas MCP do Planning Cent
 
 Parâmetros: `service_type_id` e `start_date` estão em `raw/config.json` (`service_type_id` = 1802198, "Culto de Domingo - PADRÃO").
 
+## Regras para economizar tokens
+
+- A sessão **só salva** os resultados das ferramentas em arquivos; quem monta `raw/plans/*.json` e `raw/teams.json` é `scripts/ingest_pco.py`. Nunca escreva esses JSONs à mão.
+- Use `per_page` e `output_fields` exatamente como abaixo. Nunca imprima nem faça `cat` de arquivos de `raw/` ou de resultados; os subcomandos já imprimem resumos curtos.
+- Se o harness já salvou o resultado em arquivo (resultados grandes: o caminho aparece na mensagem), passe **esse caminho** ao script; nunca redigite resultados grandes. Aceita-se o envelope `[{"type":"text","text":"..."}]`, o JSON puro, ou vários JSONs concatenados no mesmo arquivo.
+- Resultado pequeno que veio inline: salve em `/tmp/pco/<nome>.json` (`mkdir -p /tmp/pco`). Para `services_plan_people` inline, prefira o **formato compacto** (uma linha por pessoa, abaixo) em vez de reescrever o JSON.
+
 ## 1. Descobrir os planos novos
 
-`services_plans` com `service_type_id`, `filter: "past"`, `order_by: "-sort_date"`, `per_page: 100`, `output_fields: ["id","title","sort_date","items_count","plan_people_count"]` (paginar com `page_after`).
+`services_plans` com `service_type_id`, `filter: "past"`, `order_by: "-sort_date"`, `per_page: 100`, `output_fields: ["id","title","sort_date","items_count","plan_people_count"]` (paginar com `page_after`; um arquivo por página). Salve em `/tmp/pco/plans.json` (ou use o arquivo do harness) e rode:
 
-- Última data já gravada: o maior nome em `raw/plans/*.json`.
-- Planos novos = `sort_date` **depois** dessa data e **até hoje** (inclusive). Planos futuros (`filter` "future") nunca entram.
-- Releia também os **2 últimos planos já gravados** (podem ter mudado depois).
+```
+python3 -I scripts/ingest_pco.py plans /tmp/pco/plans.json [outras_páginas...]
+```
 
-Atenção:
-- `title` costuma vir `null`; identifique o plano pela data. No JSON grave `"title": ""` se for nulo.
-- Pode haver **mais de um plano na mesma data** (ocorreu em 2026-08-23: o segundo era um modelo vazio). Mescle: junte os `items` (na ordem) e as `people` dos planos da data, descartando duplicatas exatas; guarde o `plan_id` do plano com mais conteúdo.
+O script converte `sort_date` para America/Sao_Paulo, escolhe as datas **depois** da última gravada em `raw/plans/` e **até hoje** (planos futuros nunca entram), mais as **2 últimas já gravadas** (podem ter mudado), grava `raw/.pending.json` e imprime a tabela `data  plan_ids  título` e a lista de ids (separados por vírgula) para o próximo passo.
 
-## 2. Gravar `raw/plans/AAAA-MM-DD.json`
+- Pode haver **mais de um plano na mesma data** (ocorreu em 2026-08-23). O script mescla: junta itens e pessoas na ordem dos ids, descartando duplicatas exatas; um plano que só tem itens de modelo (cabeçalhos e itens de `non_song_items`/`non_song_patterns`, nenhuma música) e nenhuma pessoa é descartado quando há outro plano na data.
+- `title` costuma vir `null`; o script grava `""`.
 
-Para cada plano:
+## 2. Itens e pessoas
 
-1. `services_plan_items` com `service_type_id`, `plan_ids` (lotes de até 25), `per_page: 50`, `output_fields: ["title","item_type"]`. Mapeie `item_type` -> `type` (`header`, `song`, `item`, `media`), mantendo a ordem.
-2. `services_plan_people` com `service_type_id`, `plan_id`, `per_page: 100`, `output_fields: ["name","status","team_position_name"]`, `include: ["team"]`. Mapeie: `name` -> `name`; nome do time incluído -> `team` (nome completo, ex.: "Vocal | PIB Santa Mônica"); `team_position_name` -> `position`; `status` -> `status` (`confirmed`, `unconfirmed`, `declined`). Pagine se houver mais de 100.
+1. `services_plan_items` com `service_type_id`, `plan_ids` = ids impressos no passo anterior (lotes de até 25), `per_page: 50`, `output_fields: ["title","item_type"]`. Salve cada resultado (ou use o caminho do harness) e rode:
 
-Formato:
+   ```
+   python3 -I scripts/ingest_pco.py items /tmp/pco/items1.json [/tmp/pco/items2.json ...]
+   ```
+
+   Todos os planos de uma mesma data devem estar na mesma chamada. Se um plano tiver mais páginas de itens (`has_more`), o script avisa com erro: busque o restante com `page_after` e passe todos os arquivos.
+2. `services_plan_people`, **um plano por chamada** (só planos com `plan_people_count` > 0), com `service_type_id`, `plan_id`, `per_page: 100`, `output_fields: ["name","status","team_position_name"]`, `include: ["team"]` (paginar se houver mais de 100). Se o resultado foi salvo pelo harness, use o arquivo; se veio inline, escreva em `/tmp/pco/people.txt` no formato compacto, uma linha por pessoa (todos os planos podem ir no mesmo arquivo):
+
+   ```
+   PLAN_ID|nome|posição|status|time
+   91411661|Max Vasconcellos|Líder 1|S|Vocal | PIB Santa Mônica
+   ```
+
+   `status`: `confirmed`/`unconfirmed`/`declined` ou `S`/`?`/`N`. `time`: nome completo, nome curto ("Vocal") ou id do time (o último campo pode conter `|`). Linhas `#` e em branco são ignoradas.
+
+   ```
+   python3 -I scripts/ingest_pco.py people /tmp/pco/people.txt /tmp/pco/people_91411660.json
+   ```
+
+   O tipo de arquivo (JSON ou compacto) é detectado automaticamente. Cada chamada substitui as pessoas dos planos citados.
+
+Formato final gerado (referência, **não escreva à mão**):
 
 ```json
 {"plan_id": "91411646", "date": "2026-11-01", "title": "...",
  "items": [{"type": "song", "title": "Graças Dou"}],
- "people": [{"name": "...", "team": "...", "position": "...", "status": "confirmed"}]}
+ "people": [{"name": "...", "team": "Vocal | PIB Santa Mônica", "position": "...", "status": "confirmed"}]}
 ```
 
-Planos que só têm itens de modelo (placeholders) e nenhuma pessoa **devem ser gravados mesmo assim**; aparecerão como "sem dados".
+Planos que só têm itens de modelo e nenhuma pessoa, sozinhos na data, **são gravados mesmo assim**; aparecerão como "sem dados".
 
-## 3. Atualizar `raw/teams.json`
+## 3. Times e conferência
 
-`services_teams` com `service_type_id`, `include: ["people"]`, `per_page: 100`. Regrave `{"fetched_at": "<hoje>", "teams": [{"id","name","short","members":[nomes]}]}`. Mantenha o `short` existente (Banda, Vocal); para times novos use o nome. Times sem membros ficam com `members: []`.
+`services_teams` com `service_type_id`, `include: ["people"]`, `per_page: 100`; salve e rode:
+
+```
+python3 -I scripts/ingest_pco.py teams /tmp/pco/teams.json
+python3 -I scripts/ingest_pco.py status
+```
+
+`teams` regrava `raw/teams.json` (`fetched_at` = hoje, `short` mantido de `analysis_teams`/valor existente, senão o nome; times sem membros ficam com `members: []`). `status` mostra itens e pessoas por data pendente e sai com 1 se alguma data ficou sem itens: corrija antes de seguir.
 
 ## 4. Classificar itens de texto
 
@@ -61,6 +93,8 @@ Chave = data ISO; valor = lista de rótulos. Inclua apenas o que combina com `sp
 `python3 -I scripts/check.py` deve terminar com `divergências: 0`. (A parte de regressão contra o relatório antigo só roda se os arquivos de oráculo existirem.)
 
 ## 8. Publicar
+
+Primeiro `python3 -I scripts/ingest_pco.py finish` (apaga `raw/.pending.json`, que também está no `.gitignore`). Depois:
 
 ```
 git add -A

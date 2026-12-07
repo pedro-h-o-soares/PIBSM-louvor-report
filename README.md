@@ -14,6 +14,8 @@ raw/                  dados brutos (fonte da verdade)
   plans/AAAA-MM-DD.json   um arquivo por domingo
 scripts/
   build_data.py       raw/ -> site/data.json
+  ingest_pco.py       resultados do Planning Center (MCP) -> raw/plans e raw/teams.json
+  test_ingest.py      testes do ingest_pco.py
   check.py            verificações e regressão
   compute_cli.js      executa site/compute.js no Node (usado por check.py)
 site/                 pasta publicada
@@ -28,6 +30,7 @@ UPDATE.md             procedimento da atualização mensal
 ```
 python3 -I scripts/build_data.py && python3 -m http.server -d site
 python3 -I scripts/check.py     # opcional (requer Node)
+python3 -I scripts/test_ingest.py   # testes da ingestão
 ```
 
 Abra http://localhost:8000.
@@ -42,4 +45,4 @@ O Planning Center não informa as posições de cada membro. Com filtro de posi�
 
 ## Atualização dos dados
 
-Mensal, por uma sessão agendada do Claude que busca os dados no Planning Center, grava em `raw/`, roda `build_data.py` e `check.py` e faz push. O passo a passo está em [UPDATE.md](UPDATE.md).
+Mensal, por uma sessão agendada do Claude que busca os dados no Planning Center, grava os resultados em arquivos e deixa `scripts/ingest_pco.py` montar `raw/` (economiza tokens), roda `build_data.py` e `check.py` e faz push. O passo a passo está em [UPDATE.md](UPDATE.md).
