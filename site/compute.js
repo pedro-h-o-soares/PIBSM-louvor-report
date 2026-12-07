@@ -162,7 +162,13 @@
     });
 
     // ---- times ----
-    var teams = data.teams.filter(function (t) { return !teamOn || t.short === f.team; }).map(function (t) {
+    // Times exibidos: time escolhido; senão, se há filtro de posição, só os times que têm alguma das posições; senão todos.
+    var teamShown = function (t) {
+      if (teamOn) return t.short === f.team;
+      if (posSet) return (data.team_positions[t.short] || []).some(function (p) { return posSet.indexOf(p) >= 0; });
+      return true;
+    };
+    var teams = data.teams.filter(teamShown).map(function (t) {
       // Planning Center não informa a posição de cada membro: a pertença ao time
       // ignora o filtro de posição (n, scheduled, notScheduled, last). nPos aplica o filtro.
       var cnt = {}, cntPos = {}, lst = {};

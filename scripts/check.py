@@ -128,8 +128,13 @@ def py_metrics(f):
     out["heat"] = heat
     tms = {}
     for t in data["teams"]:
-        if team != "Todos" and t["short"] != team:
-            continue
+        # mesma regra de compute.js: time escolhido; senão, com filtro de posição, só times que têm alguma delas; senão todos
+        if team != "Todos":
+            if t["short"] != team:
+                continue
+        elif pos is not None:
+            if not any(p in pos for p in data["team_positions"].get(t["short"], [])):
+                continue
         # Planning não informa a posição de cada membro: a pertença ao time ignora o filtro de posição.
         c, cp, last = collections.Counter(), collections.Counter(), {}
         for i, s in enumerate(S):
@@ -187,6 +192,9 @@ CASES = {
     "combo": {"from": "2026-09-13", "to": "2026-11-15", "team": "Vocal", "pos": ["Líder 1", "Tenor"], "q": "a", "pend": False},
     "vazio": {"from": FIRST, "to": LAST, "q": "zzzz"},
     "um_domingo": {"from": "2026-10-04", "to": "2026-10-04"},
+    "todos_baixo": {"from": FIRST, "to": LAST, "pos": ["Baixo"]},
+    "todos_soprano": {"from": FIRST, "to": LAST, "pos": ["Soprano"]},
+    "todos_baixo_soprano": {"from": FIRST, "to": LAST, "pos": ["Baixo", "Soprano"]},
 }
 PRESETS = {"tudo": ("2026-08-09", 17), "mes": ("2026-11-01", 5), "3m": ("2026-08-30", 14), "ano": ("2026-08-09", 17)}
 req = dict(CASES)
@@ -213,6 +221,11 @@ for k, f in CASES.items():
             else:
                 bad("py-vs-node", k, sec)
 print(f"(b) py x node: {len(CASES)} combinações de filtros + {len(PRESETS)} presets")
+# filtro de posição sem time escolhido: só os times que têm alguma das posições aparecem
+for _case, _want in (("todos_baixo", ["Banda"]), ("todos_soprano", ["Vocal"]), ("todos_baixo_soprano", ["Banda", "Vocal"])):
+    _got = [t["short"] for t in NODE[_case]["teams"]]
+    if _got != _want:
+        bad("times por posição", _case, _got, _want)
 # não escalados não depende do filtro de posição (o Planning não informa a posição por membro)
 _nb = {t["short"]: t for t in NODE["banda_baixo"]["teams"]}["Banda"]["notScheduled"]
 _nd = {t["short"]: t for t in NODE["defaults"]["teams"]}["Banda"]["notScheduled"]
