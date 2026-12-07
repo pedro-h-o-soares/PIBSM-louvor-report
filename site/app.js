@@ -415,13 +415,16 @@
         '<div class="tnums"><div><b>' + t.total + '</b><span>cadastrados</span></div><div><b>' + t.scheduled + '</b><span>escalados</span></div><div><b class="r">' + (t.total - t.scheduled) + '</b><span>sem escala</span></div></div>' +
         (ns.length ? '<div class="ns"><div class="t">Não escalados no período' + (filtered ? ' (filtrado por pessoa)' : '') + '</div>' + ns.map(function (x) { return '<span class="chip">' + E(x) + '</span>'; }).join('') + '</div>'
           : '<div class="ns okb"><div class="t">' + (filtered ? 'Nenhum dos filtrados' : 'Todos foram escalados') + '</div></div>') +
+        (t.posFiltered ? '<p class="note">O filtro de posição não altera \'não escalados\': o Planning não informa a posição de cada membro.</p>' : '') +
         notes + '<p class="pp">Posições: ' + t.positions.map(E).join(', ') + (F.pos.length ? ' (filtro de posição ativo)' : '') + '</p>' +
         '<details data-k="' + key + '"><summary>Membros (' + t.members.length + ')</summary><div id="tt-' + key + '"></div></details></section>';
     }).join('');
     T.forEach(function (t) {
       table('tt-dm-' + t.short.replace(/[^A-Za-z0-9]/g, '_'), [
         { h: 'Nome', v: function (x) { return x.name; } },
-        { h: 'Escalas', num: 1, v: function (x) { return x.n; }, f: function (x) { return x.n ? x.n : '<span class="badge b-zero">0</span>'; } },
+        t.posFiltered
+          ? { h: 'Escalas (posição)', s: 'Esc. pos.', num: 1, v: function (x) { return x.nPos; }, f: function (x) { return x.nPos ? x.nPos : '<span class="badge b-zero">0</span>'; } }
+          : { h: 'Escalas', num: 1, v: function (x) { return x.n; }, f: function (x) { return x.n ? x.n : '<span class="badge b-zero">0</span>'; } },
         { h: 'Último', num: 1, v: function (x) { return x.last; }, f: function (x) { return lab(x.last); } }
       ], t.members);
     });

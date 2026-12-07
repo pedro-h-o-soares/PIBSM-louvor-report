@@ -130,17 +130,21 @@ def py_metrics(f):
     for t in data["teams"]:
         if team != "Todos" and t["short"] != team:
             continue
-        c, last = collections.Counter(), {}
+        # Planning não informa a posição de cada membro: a pertença ao time ignora o filtro de posição.
+        c, cp, last = collections.Counter(), collections.Counter(), {}
         for i, s in enumerate(S):
             for a in s["people"]:
-                if a["team"] == t["short"] and okp(a) and cnt(a["status"]):
+                if a["team"] == t["short"] and cnt(a["status"]):
                     c[a["name"]] += 1
                     last[a["name"]] = i
-        mem = [m for m in t["members"] if okq(m)]
+                    if okp(a):
+                        cp[a["name"]] += 1
+        mem_all = [m for m in t["members"] if okq(m)]
+        mem = [m for m in mem_all if pos is None or cp[m] > 0]  # tabela: com filtro de posição, só quem tocou nela
         tms[t["short"]] = {
-            "ns": sorted(m for m in mem if c[m] == 0),
+            "ns": sorted(m for m in mem_all if c[m] == 0),
             "snm": sorted(x for x in c if x not in t["members"] and okq(x)),
-            "cnt": {m: [c[m], last.get(m)] for m in mem},
+            "cnt": {m: [c[m], last.get(m), cp[m]] for m in mem},
             "sched": sum(1 for m in t["members"] if c[m] > 0), "total": len(t["members"]),
         }
     out["teams"] = tms
@@ -164,7 +168,7 @@ def node_norm(m):
     out["persons"] = {r["name"]: r["total"] for r in m["persons"]}
     out["heat"] = {h["name"]: [h["served"], h["streaks"]] for h in m["pplHeat"]}
     out["teams"] = {t["short"]: {"ns": sorted(t["notScheduled"]), "snm": sorted(t["schedNotMember"]),
-                                 "cnt": {x["name"]: [x["n"], x["last"]] for x in t["members"]},
+                                 "cnt": {x["name"]: [x["n"], x["last"], x["nPos"]] for x in t["members"]},
                                  "sched": t["scheduled"], "total": t["total"]} for t in m["teams"]}
     out["kpi"] = m["kpi"]
     return out
@@ -176,6 +180,7 @@ CASES = {
     "nov": {"from": "2026-11-01", "to": "2026-11-29"},
     "vocal": {"from": FIRST, "to": LAST, "team": "Vocal"},
     "banda_pos": {"from": FIRST, "to": LAST, "team": "Banda", "pos": ["MD", "Violão"]},
+    "banda_baixo": {"from": FIRST, "to": LAST, "team": "Banda", "pos": ["Baixo"]},
     "guilherme": {"from": FIRST, "to": LAST, "q": "guilherme"},
     "livia_acento": {"from": FIRST, "to": LAST, "q": "LÍVIA"},
     "pend_off": {"from": FIRST, "to": LAST, "pend": False},
@@ -208,6 +213,11 @@ for k, f in CASES.items():
             else:
                 bad("py-vs-node", k, sec)
 print(f"(b) py x node: {len(CASES)} combinações de filtros + {len(PRESETS)} presets")
+# não escalados não depende do filtro de posição (o Planning não informa a posição por membro)
+_nb = {t["short"]: t for t in NODE["banda_baixo"]["teams"]}["Banda"]["notScheduled"]
+_nd = {t["short"]: t for t in NODE["defaults"]["teams"]}["Banda"]["notScheduled"]
+if _nb != _nd:
+    bad("posição", "Banda não escalados com Baixo difere do sem filtro", _nb, _nd)
 
 # ---------------------------------------------------------------- (c) regressão x relatório antigo
 MES = {"Aug": 8, "Sept": 9, "Oct": 10, "Nov": 11}

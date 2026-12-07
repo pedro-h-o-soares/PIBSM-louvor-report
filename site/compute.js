@@ -163,22 +163,31 @@
 
     // ---- times ----
     var teams = data.teams.filter(function (t) { return !teamOn || t.short === f.team; }).map(function (t) {
-      var cnt = {}, lst = {};
+      // Planning Center não informa a posição de cada membro: a pertença ao time
+      // ignora o filtro de posição (n, scheduled, notScheduled, last). nPos aplica o filtro.
+      var cnt = {}, cntPos = {}, lst = {};
       S.forEach(function (s, i) {
         s.people.forEach(function (a) {
-          if (a.team !== t.short || !passNoQ(a) || !counted(a.status)) return;
+          if (a.team !== t.short || !counted(a.status)) return;
           cnt[a.name] = (cnt[a.name] || 0) + 1; lst[a.name] = i;
+          if (passNoQ(a)) cntPos[a.name] = (cntPos[a.name] || 0) + 1;
         });
       });
-      var all = t.members.map(function (m) { return { name: m, n: cnt[m] || 0, last: lst[m] == null ? null : lst[m] }; });
-      var members = all.filter(function (m) { return passQ(m.name); })
-        .sort(function (a, b) { return b.n - a.n || a.name.localeCompare(b.name, 'pt-BR'); });
+      var posFiltered = !!posSet;
+      var all = t.members.map(function (m) { return { name: m, n: cnt[m] || 0, nPos: cntPos[m] || 0, last: lst[m] == null ? null : lst[m] }; });
+      var members = all.filter(function (m) { return passQ(m.name) && (!posFiltered || m.nPos > 0); })
+        .sort(function (a, b) {
+          return posFiltered
+            ? (b.nPos - a.nPos || a.name.localeCompare(b.name, 'pt-BR'))
+            : (b.n - a.n || a.name.localeCompare(b.name, 'pt-BR'));
+        });
       var snm = Object.keys(cnt).filter(function (x) { return t.members.indexOf(x) < 0 && passQ(x); }).sort(function (a, b) { return a.localeCompare(b, 'pt-BR'); });
       return {
         short: t.short, positions: (data.team_positions[t.short] || []).slice(),
         total: all.length, scheduled: all.filter(function (m) { return m.n > 0; }).length,
         members: members,
-        notScheduled: members.filter(function (m) { return m.n === 0; }).map(function (m) { return m.name; }).sort(function (a, b) { return a.localeCompare(b, 'pt-BR'); }),
+        posFiltered: posFiltered,
+        notScheduled: all.filter(function (m) { return passQ(m.name) && m.n === 0; }).map(function (m) { return m.name; }).sort(function (a, b) { return a.localeCompare(b, 'pt-BR'); }),
         schedNotMember: snm
       };
     });
