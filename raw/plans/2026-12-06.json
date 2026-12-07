@@ -1,0 +1,207 @@
+{
+ "plan_id": "91411661",
+ "date": "2026-12-06",
+ "title": "",
+ "items": [
+  {
+   "type": "header",
+   "title": "CULTO DE DOMINGO - MANHÃ"
+  },
+  {
+   "type": "header",
+   "title": "REGRESSIVA"
+  },
+  {
+   "type": "item",
+   "title": "New Item"
+  },
+  {
+   "type": "header",
+   "title": "LOUVOR E ADORAÇÃO"
+  },
+  {
+   "type": "song",
+   "title": "Castelo Forte"
+  },
+  {
+   "type": "song",
+   "title": "Emanuel"
+  },
+  {
+   "type": "header",
+   "title": "DEDICAÇÃO DE VIDAS E BENS"
+  },
+  {
+   "type": "item",
+   "title": "PALAVRA DO OFERTÓRIO + ORAÇÃO"
+  },
+  {
+   "type": "song",
+   "title": "Bondade de Deus"
+  },
+  {
+   "type": "item",
+   "title": "Celebração de Ceia do Senhor"
+  },
+  {
+   "type": "song",
+   "title": "Nada Além Do Sangue"
+  },
+  {
+   "type": "header",
+   "title": "MENSAGEM E CONSAGRAÇÃO"
+  },
+  {
+   "type": "item",
+   "title": "Mensagem"
+  },
+  {
+   "type": "song",
+   "title": "Bondade de Deus"
+  },
+  {
+   "type": "item",
+   "title": "Avisos"
+  },
+  {
+   "type": "item",
+   "title": "Encerramento e Benção"
+  },
+  {
+   "type": "header",
+   "title": "CUL DE DOMINGO - NOITE"
+  },
+  {
+   "type": "header",
+   "title": "REGRESSIVA"
+  },
+  {
+   "type": "item",
+   "title": "New Item"
+  },
+  {
+   "type": "header",
+   "title": "LOUVOR E ADORAÇÃO"
+  },
+  {
+   "type": "song",
+   "title": "Jesus, O Plano Perfeito"
+  },
+  {
+   "type": "song",
+   "title": "Emanuel"
+  },
+  {
+   "type": "song",
+   "title": "Oh Quão Lindo Esse Nome É"
+  },
+  {
+   "type": "item",
+   "title": "Intervenção de Natal"
+  },
+  {
+   "type": "header",
+   "title": "DEDICAÇÃO DE VIDAS E BENS"
+  },
+  {
+   "type": "item",
+   "title": "PALAVRA DO OFERTÓRIO + ORAÇÃO"
+  },
+  {
+   "type": "song",
+   "title": "Alfa E Ômega"
+  },
+  {
+   "type": "song",
+   "title": "Me Atraiu"
+  },
+  {
+   "type": "header",
+   "title": "MENSAGEM E CONSAGRAÇÃO"
+  },
+  {
+   "type": "item",
+   "title": "Mensagem"
+  },
+  {
+   "type": "song",
+   "title": "Oh Quão Lindo Esse Nome É"
+  },
+  {
+   "type": "item",
+   "title": "Avisos"
+  },
+  {
+   "type": "item",
+   "title": "Encerramento e Benção"
+  }
+ ],
+ "people": [
+  {
+   "name": "Max Vasconcellos",
+   "team": "Vocal | PIB Santa Mônica",
+   "position": "Líder 1",
+   "status": "confirmed"
+  },
+  {
+   "name": "Silas Campos",
+   "team": "Banda | PIB Santa Mônica",
+   "position": "Electric Guitar",
+   "status": "confirmed"
+  },
+  {
+   "name": "Edson Farias",
+   "team": "Banda | PIB Santa Mônica",
+   "position": "Bateria",
+   "status": "confirmed"
+  },
+  {
+   "name": "Matheu Costa",
+   "team": "Banda | PIB Santa Mônica",
+   "position": "Violão",
+   "status": "confirmed"
+  },
+  {
+   "name": "Felipe Nunes",
+   "team": "Banda | PIB Santa Mônica",
+   "position": "Baixo",
+   "status": "confirmed"
+  },
+  {
+   "name": "Helena Santos",
+   "team": "Vocal | PIB Santa Mônica",
+   "position": "Soprano",
+   "status": "confirmed"
+  },
+  {
+   "name": "Luziane Vicente",
+   "team": "Vocal | PIB Santa Mônica",
+   "position": "Soprano",
+   "status": "confirmed"
+  },
+  {
+   "name": "Rafael Ribeiro",
+   "team": "Vocal | PIB Santa Mônica",
+   "position": "Tenor",
+   "status": "confirmed"
+  },
+  {
+   "name": "João Pedro Alves",
+   "team": "Banda | PIB Santa Mônica",
+   "position": "Teclado",
+   "status": "confirmed"
+  },
+  {
+   "name": "Lucas Lourenço",
+   "team": "Banda | PIB Santa Mônica",
+   "position": "MD",
+   "status": "confirmed"
+  },
+  {
+   "name": "Ludmilla Alves",
+   "team": "Vocal | PIB Santa Mônica",
+   "position": "Soprano",
+   "status": "confirmed"
+  }
+ ]
+}

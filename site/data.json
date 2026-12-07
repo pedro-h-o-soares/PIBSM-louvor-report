@@ -2,7 +2,7 @@
  "generated_at": "2026-12-07",
  "period": {
   "first": "2026-08-09",
-  "last": "2026-11-29"
+  "last": "2026-12-06"
  },
  "sundays": [
   {
@@ -1212,6 +1212,117 @@
     }
    ],
    "events": []
+  },
+  {
+   "date": "2026-12-06",
+   "label": "06/dez",
+   "title": "",
+   "songs": [
+    {
+     "name": "Alfa E Ômega",
+     "linked": true
+    },
+    {
+     "name": "Bondade de Deus",
+     "linked": true
+    },
+    {
+     "name": "Castelo Forte",
+     "linked": true
+    },
+    {
+     "name": "Emanuel",
+     "linked": true
+    },
+    {
+     "name": "Jesus, O Plano Perfeito",
+     "linked": true
+    },
+    {
+     "name": "Me Atraiu",
+     "linked": true
+    },
+    {
+     "name": "Nada Além Do Sangue",
+     "linked": true
+    },
+    {
+     "name": "Oh Quão Lindo Esse Nome É",
+     "linked": true
+    }
+   ],
+   "people": [
+    {
+     "name": "Lucas Lourenço",
+     "team": "Banda",
+     "position": "MD",
+     "status": "S"
+    },
+    {
+     "name": "Matheu Costa",
+     "team": "Banda",
+     "position": "Violão",
+     "status": "S"
+    },
+    {
+     "name": "Silas Campos",
+     "team": "Banda",
+     "position": "Guitarra",
+     "status": "S"
+    },
+    {
+     "name": "Felipe Nunes",
+     "team": "Banda",
+     "position": "Baixo",
+     "status": "S"
+    },
+    {
+     "name": "Edson Farias",
+     "team": "Banda",
+     "position": "Bateria",
+     "status": "S"
+    },
+    {
+     "name": "João Pedro Alves",
+     "team": "Banda",
+     "position": "Teclado",
+     "status": "S"
+    },
+    {
+     "name": "Max Vasconcellos",
+     "team": "Vocal",
+     "position": "Líder 1",
+     "status": "S"
+    },
+    {
+     "name": "Helena Santos",
+     "team": "Vocal",
+     "position": "Soprano",
+     "status": "S"
+    },
+    {
+     "name": "Ludmilla Alves",
+     "team": "Vocal",
+     "position": "Soprano",
+     "status": "S"
+    },
+    {
+     "name": "Luziane Vicente",
+     "team": "Vocal",
+     "position": "Soprano",
+     "status": "S"
+    },
+    {
+     "name": "Rafael Ribeiro",
+     "team": "Vocal",
+     "position": "Tenor",
+     "status": "S"
+    }
+   ],
+   "events": [
+    "Ceia do Senhor",
+    "Natal"
+   ]
   }
  ],
  "songs": {
@@ -1222,6 +1333,9 @@
    "registered": true
   },
   "Agnus Dei": {
+   "registered": true
+  },
+  "Alfa E Ômega": {
    "registered": true
   },
   "Amém": {
@@ -1249,6 +1363,9 @@
    "registered": true
   },
   "Em nome de Jesus": {
+   "registered": true
+  },
+  "Emanuel": {
    "registered": true
   },
   "Emaús": {
@@ -1317,6 +1434,12 @@
   "Maranata": {
    "registered": true
   },
+  "Me Atraiu": {
+   "registered": true
+  },
+  "Nada Além Do Sangue": {
+   "registered": true
+  },
   "Nada É Impossível": {
    "registered": true
   },
@@ -1336,6 +1459,9 @@
    "registered": true
   },
   "O Grande Eu Sou": {
+   "registered": true
+  },
+  "Oh Quão Lindo Esse Nome É": {
    "registered": true
   },
   "Ousado Amor": {
@@ -1432,6 +1558,7 @@
     "William Tomazini",
     "Brayan Smith",
     "Lucas Lourenço",
+    "Jhonatas Almeida",
     "Guilherme Vianna",
     "Marcos Junior",
     "Rafael Pratti",
@@ -1480,6 +1607,10 @@
     ],
     "Brayan Smith": [],
     "Lucas Lourenço": [
+     "MD",
+     "Guitarra"
+    ],
+    "Jhonatas Almeida": [
      "Guitarra"
     ],
     "Guilherme Vianna": [
@@ -1608,7 +1739,9 @@
     "Mateus Scheppa": [
      "Tenor"
     ],
-    "Rafael Ribeiro": [],
+    "Rafael Ribeiro": [
+     "Tenor"
+    ],
     "Vinícius Batista": [
      "Tenor"
     ],
@@ -1682,7 +1815,6 @@
  "review": [],
  "warnings": [
   "membro sem posição conhecida: Banda Brayan Smith — defina em raw/config.json member_positions",
-  "membro sem posição conhecida: Vocal Pollyanna Sá — defina em raw/config.json member_positions",
-  "membro sem posição conhecida: Vocal Rafael Ribeiro — defina em raw/config.json member_positions"
+  "membro sem posição conhecida: Vocal Pollyanna Sá — defina em raw/config.json member_positions"
  ]
 }
