@@ -169,8 +169,9 @@
       return true;
     };
     var teams = data.teams.filter(teamShown).map(function (t) {
-      // Planning Center não informa a posição de cada membro: a pertença ao time
-      // ignora o filtro de posição (n, scheduled, notScheduled, last). nPos aplica o filtro.
+      // Planning Center não informa a posição de cada membro: sem filtro de posição, a pertença ao time
+      // é total. Com filtro (posSet), elegíveis = membros cujas posições conhecidas (histórico completo +
+      // member_positions) cruzam posSet; escalados = elegíveis com escala contada em posição selecionada.
       var cnt = {}, cntPos = {}, lst = {};
       S.forEach(function (s, i) {
         s.people.forEach(function (a) {
@@ -180,20 +181,26 @@
         });
       });
       var posFiltered = !!posSet;
-      var all = t.members.map(function (m) { return { name: m, n: cnt[m] || 0, nPos: cntPos[m] || 0, last: lst[m] == null ? null : lst[m] }; });
-      var members = all.filter(function (m) { return passQ(m.name) && (!posFiltered || m.nPos > 0); })
+      var mp = t.member_positions || {};
+      var known = function (m) { return mp[m] || []; };
+      var elig = function (m) { return !posFiltered || known(m).some(function (p) { return posSet.indexOf(p) >= 0; }); };
+      var all = t.members.filter(elig).map(function (m) { return { name: m, n: cnt[m] || 0, nPos: cntPos[m] || 0, last: lst[m] == null ? null : lst[m] }; });
+      var hit = function (m) { return posFiltered ? m.nPos > 0 : m.n > 0; };
+      var members = all.filter(function (m) { return passQ(m.name); })
         .sort(function (a, b) {
           return posFiltered
             ? (b.nPos - a.nPos || a.name.localeCompare(b.name, 'pt-BR'))
             : (b.n - a.n || a.name.localeCompare(b.name, 'pt-BR'));
         });
       var snm = Object.keys(cnt).filter(function (x) { return t.members.indexOf(x) < 0 && passQ(x); }).sort(function (a, b) { return a.localeCompare(b, 'pt-BR'); });
+      var unknownPos = posFiltered ? t.members.filter(function (m) { return !known(m).length && passQ(m); }).sort(function (a, b) { return a.localeCompare(b, 'pt-BR'); }) : [];
       return {
         short: t.short, positions: (data.team_positions[t.short] || []).slice(),
-        total: all.length, scheduled: all.filter(function (m) { return m.n > 0; }).length,
+        total: all.length, scheduled: all.filter(hit).length,
         members: members,
         posFiltered: posFiltered,
-        notScheduled: all.filter(function (m) { return passQ(m.name) && m.n === 0; }).map(function (m) { return m.name; }).sort(function (a, b) { return a.localeCompare(b, 'pt-BR'); }),
+        notScheduled: all.filter(function (m) { return passQ(m.name) && !hit(m); }).map(function (m) { return m.name; }).sort(function (a, b) { return a.localeCompare(b, 'pt-BR'); }),
+        unknownPos: unknownPos,
         schedNotMember: snm
       };
     });

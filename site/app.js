@@ -415,7 +415,8 @@
         '<div class="tnums"><div><b>' + t.total + '</b><span>cadastrados</span></div><div><b>' + t.scheduled + '</b><span>escalados</span></div><div><b class="r">' + (t.total - t.scheduled) + '</b><span>sem escala</span></div></div>' +
         (ns.length ? '<div class="ns"><div class="t">Não escalados no período' + (filtered ? ' (filtrado por pessoa)' : '') + '</div>' + ns.map(function (x) { return '<span class="chip">' + E(x) + '</span>'; }).join('') + '</div>'
           : '<div class="ns okb"><div class="t">' + (filtered ? 'Nenhum dos filtrados' : 'Todos foram escalados') + '</div></div>') +
-        (t.posFiltered ? '<p class="note">O filtro de posição não altera \'não escalados\': o Planning não informa a posição de cada membro.</p>' : '') +
+        (t.posFiltered ? '<p class="note">Por posição: considera quem já tocou essa posição no histórico.</p>' +
+          (t.unknownPos.length ? '<p class="note">Sem posição conhecida (não contados): ' + t.unknownPos.map(E).join(', ') + '</p>' : '') : '') +
         notes + '<p class="pp">Posições: ' + t.positions.map(E).join(', ') + (F.pos.length ? ' (filtro de posição ativo)' : '') + '</p>' +
         '<details data-k="' + key + '"><summary>Membros (' + t.members.length + ')</summary><div id="tt-' + key + '"></div></details></section>';
     }).join('');

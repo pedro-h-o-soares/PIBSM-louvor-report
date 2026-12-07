@@ -1437,7 +1437,68 @@
     "Rafael Pratti",
     "Matheu Costa",
     "Bismarque Gomes"
-   ]
+   ],
+   "member_positions": {
+    "Pedro Henrique Soares": [
+     "MD",
+     "Baixo"
+    ],
+    "Fabian Frasson": [
+     "Baixo"
+    ],
+    "João Pedro Alves": [
+     "Baixo",
+     "Teclado"
+    ],
+    "Ana Clara Scheppa": [
+     "Violão"
+    ],
+    "Edson Farias": [
+     "Bateria"
+    ],
+    "Felipe Nunes": [
+     "Baixo"
+    ],
+    "Eiji Taguti": [
+     "Bateria"
+    ],
+    "Vitor Formiga": [
+     "Bateria"
+    ],
+    "Eduardo Koury": [
+     "Bateria"
+    ],
+    "Ronaldo Coutinho": [
+     "Violão"
+    ],
+    "Silas Campos": [
+     "Guitarra"
+    ],
+    "William Tomazini": [
+     "Violão",
+     "Guitarra"
+    ],
+    "Brayan Smith": [],
+    "Lucas Lourenço": [
+     "Guitarra"
+    ],
+    "Guilherme Vianna": [
+     "MD",
+     "Teclado"
+    ],
+    "Marcos Junior": [
+     "Teclado"
+    ],
+    "Rafael Pratti": [
+     "Violão"
+    ],
+    "Matheu Costa": [
+     "Violão"
+    ],
+    "Bismarque Gomes": [
+     "Violão"
+    ]
+   }
   },
   {
    "short": "Vocal",
@@ -1469,7 +1530,93 @@
     "Rafael Ribeiro",
     "Vinícius Batista",
     "Paulo Vieira"
-   ]
+   ],
+   "member_positions": {
+    "Ludmilla Alves": [
+     "Soprano"
+    ],
+    "Thainara Ricarte": [
+     "Contralto"
+    ],
+    "Lucimara Barros": [
+     "Contralto"
+    ],
+    "Monica Simplicio": [
+     "Contralto"
+    ],
+    "Drielle Pratti": [
+     "Soprano"
+    ],
+    "Lívia Soares": [
+     "Contralto",
+     "Tenor"
+    ],
+    "Josy Marçal": [
+     "Soprano",
+     "Contralto"
+    ],
+    "Wellington Pizoni": [
+     "Líder 1",
+     "Tenor"
+    ],
+    "Guilherme Vianna": [
+     "Líder 1",
+     "Líder 2"
+    ],
+    "Ronaldo Coutinho": [
+     "Líder 1"
+    ],
+    "Eneildo Lino": [
+     "Líder 1"
+    ],
+    "Max Vasconcellos": [
+     "Líder 1",
+     "Tenor"
+    ],
+    "Anderson Paes": [
+     "Líder 1"
+    ],
+    "Katiana Taguti": [
+     "Líder 1"
+    ],
+    "Pollyanna Sá": [],
+    "Luziane Vicente": [
+     "Soprano"
+    ],
+    "Thais Ricarte": [
+     "Soprano"
+    ],
+    "Larissa Donadia": [
+     "Soprano",
+     "Tenor"
+    ],
+    "Renata Fernandes": [
+     "Soprano"
+    ],
+    "Helena Santos": [
+     "Soprano"
+    ],
+    "Flávia Vimercati": [
+     "Tenor"
+    ],
+    "Cristiana Ferreira": [
+     "Soprano"
+    ],
+    "Gilson Pinto": [
+     "Tenor"
+    ],
+    "Mateus Scheppa": [
+     "Tenor"
+    ],
+    "Rafael Ribeiro": [],
+    "Vinícius Batista": [
+     "Tenor"
+    ],
+    "Paulo Vieira": [
+     "Contralto",
+     "Tenor"
+    ]
+   }
   }
  ],
  "excluded_teams_people": [
@@ -1533,5 +1680,9 @@
   ]
  },
  "review": [],
- "warnings": []
+ "warnings": [
+  "membro sem posição conhecida: Banda Brayan Smith — defina em raw/config.json member_positions",
+  "membro sem posição conhecida: Vocal Pollyanna Sá — defina em raw/config.json member_positions",
+  "membro sem posição conhecida: Vocal Rafael Ribeiro — defina em raw/config.json member_positions"
+ ]
 }

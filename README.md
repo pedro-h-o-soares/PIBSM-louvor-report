@@ -36,6 +36,10 @@ Abra http://localhost:8000.
 
 Netlify, Cloudflare Pages ou Vercel: conecte o repositório do GitHub, **sem comando de build**, diretório de publicação `site`. Os arquivos `netlify.toml`, `site/_headers` e `vercel.json` já trazem essa configuração.
 
+## Posições dos membros (aba Times)
+
+O Planning Center não informa as posições de cada membro. Com filtro de posição ativo, a aba Times considera membro da posição quem já a tocou no time em todo o histórico (qualquer status exceto recusa), mais o que estiver em `member_positions` de `raw/config.json` (`{"<nome>": ["<posição>", ...]}`), que serve para quem nunca foi escalado. Membros sem nenhuma posição conhecida geram aviso no build e aparecem como "não contados".
+
 ## Atualização dos dados
 
 Mensal, por uma sessão agendada do Claude que busca os dados no Planning Center, grava em `raw/`, roda `build_data.py` e `check.py` e faz push. O passo a passo está em [UPDATE.md](UPDATE.md).

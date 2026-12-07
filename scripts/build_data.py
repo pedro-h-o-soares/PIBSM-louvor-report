@@ -190,6 +190,28 @@ def main():
             warn(f"time de análise '{full}' ausente em teams.json")
         teams_out.append({"short": short, "members": members_by_short.get(short, [])})
 
+    # posições conhecidas de cada membro: histórico completo (status != N) + config.member_positions
+    extra = cfg.get("member_positions") or {}
+    if not isinstance(extra, dict):
+        err("config.json: 'member_positions' deve ser objeto")
+        extra = {}
+    extra = {fix(k): v for k, v in extra.items()}
+    for k, v in extra.items():
+        if not isinstance(v, list) or any(p not in order for p in v):
+            err(f"config.json: member_positions['{k}'] deve ser lista de posições de position_order")
+    for t in teams_out:
+        known = {m: set() for m in t["members"]}
+        for s in sundays:
+            for a in s["people"]:
+                if a["team"] == t["short"] and a["status"] != "N" and a["name"] in known:
+                    known[a["name"]].add(a["position"])
+        for m in known:
+            known[m] |= {p for p in extra.get(m, []) if p in order}
+        t["member_positions"] = {m: sorted(known[m], key=lambda p: order.index(p) if p in order else 99) for m in t["members"]}
+        for m in t["members"]:
+            if not known[m]:
+                warn(f"membro sem posição conhecida: {t['short']} {m} — defina em raw/config.json member_positions")
+
     all_songs = {}
     for s in sundays:
         for sg in s["songs"]:

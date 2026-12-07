@@ -44,6 +44,8 @@ Rode `python3 -I scripts/build_data.py`. Cada linha `AVISO: item não classifica
 - O item está sob um cabeçalho LOUVOR E ADORAÇÃO, DEDICAÇÃO ou MENSAGEM e parece título de música: adicione em `text_song_aliases` (`"título no plano": "nome canônico"`). Canônico = título da música na biblioteca (`services_songs` com `title`) se existir; senão o título limpo, sem sufixos como " - <pessoa>".
 - Caso contrário (aviso, oração, apresentação etc.): adicione em `non_song_items`.
 
+Avisos `membro sem posição conhecida: <time> <nome>` (membro do time nunca escalado no histórico): o Planning não informa a posição de cada membro, então o filtro de posição da aba Times não consegue classificá-lo. Para atribuir posições a quem nunca foi escalado, adicione em `raw/config.json` a chave `member_positions`: `{"<nome>": ["<posição>", ...]}` (posições de `position_order`; vazio `{}` por padrão). Esses avisos não impedem o build.
+
 Músicas lançadas só como texto aparecem em vermelho no site ("não cadastradas"). Se uma música virou cadastrada em planos posteriores, nada a fazer: o script detecta.
 
 ## 5. Eventos especiais (`raw/events.json`)
@@ -52,7 +54,7 @@ Chave = data ISO; valor = lista de rótulos. Inclua apenas o que combina com `sp
 
 ## 6. Gerar os dados
 
-`python3 -I scripts/build_data.py` deve sair com código 0 e **sem** "item não classificado". Leia os demais avisos (posição desconhecida, Choir sem histórico/override -> adicione em `choir_overrides`, nome a corrigir -> `name_fixes`).
+`python3 -I scripts/build_data.py` deve sair com código 0 e **sem** "item não classificado". Leia os demais avisos (posição desconhecida, membro sem posição conhecida -> `member_positions`, Choir sem histórico/override -> adicione em `choir_overrides`, nome a corrigir -> `name_fixes`).
 
 ## 7. Verificar
 

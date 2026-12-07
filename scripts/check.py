@@ -74,6 +74,28 @@ def norm(s):
     return "".join(c for c in unicodedata.normalize("NFD", s) if unicodedata.category(c) != "Mn").lower().strip()
 
 
+CFG = json.loads((ROOT / "raw/config.json").read_text(encoding="utf-8"))
+_fix = lambda n: CFG["name_fixes"].get(" ".join(n.split()), " ".join(n.split()))
+
+
+def known_positions(t):
+    """Posições conhecidas por membro, recalculadas do histórico completo + member_positions."""
+    kn = {m: set() for m in t["members"]}
+    for s in SUN:
+        for a in s["people"]:
+            if a["team"] == t["short"] and a["status"] != "N" and a["name"] in kn:
+                kn[a["name"]].add(a["position"])
+    for nm, ps in CFG.get("member_positions", {}).items():
+        if _fix(nm) in kn:
+            kn[_fix(nm)] |= set(ps)
+    return {m: sorted(v, key=data["position_order"].index) for m, v in kn.items()}
+
+
+for _t in data["teams"]:
+    if _t.get("member_positions") != known_positions(_t):
+        bad("schema", "member_positions divergente de recálculo", _t["short"])
+
+
 def py_metrics(f):
     S = [s for s in SUN if f["from"] <= s["date"] <= f["to"]]
     n = len(S)
@@ -135,7 +157,8 @@ def py_metrics(f):
         elif pos is not None:
             if not any(p in pos for p in data["team_positions"].get(t["short"], [])):
                 continue
-        # Planning não informa a posição de cada membro: a pertença ao time ignora o filtro de posição.
+        # Planning não informa a posição de cada membro. Posições conhecidas = histórico completo
+        # (qualquer domingo, status != N, neste time) + config member_positions.
         c, cp, last = collections.Counter(), collections.Counter(), {}
         for i, s in enumerate(S):
             for a in s["people"]:
@@ -144,13 +167,16 @@ def py_metrics(f):
                     last[a["name"]] = i
                     if okp(a):
                         cp[a["name"]] += 1
-        mem_all = [m for m in t["members"] if okq(m)]
-        mem = [m for m in mem_all if pos is None or cp[m] > 0]  # tabela: com filtro de posição, só quem tocou nela
+        kn = known_positions(t)
+        elig = [m for m in t["members"] if pos is None or set(kn[m]) & set(pos)]
+        hit = (lambda m: cp[m] > 0) if pos is not None else (lambda m: c[m] > 0)
+        mem = [m for m in elig if okq(m)]
         tms[t["short"]] = {
-            "ns": sorted(m for m in mem_all if c[m] == 0),
+            "ns": sorted(m for m in mem if not hit(m)),
             "snm": sorted(x for x in c if x not in t["members"] and okq(x)),
             "cnt": {m: [c[m], last.get(m), cp[m]] for m in mem},
-            "sched": sum(1 for m in t["members"] if c[m] > 0), "total": len(t["members"]),
+            "sched": sum(1 for m in elig if hit(m)), "total": len(elig),
+            "unk": sorted(m for m in t["members"] if pos is not None and not kn[m] and okq(m)),
         }
     out["teams"] = tms
     sd = [i for i, s in enumerate(S) if s["songs"]]
@@ -174,7 +200,7 @@ def node_norm(m):
     out["heat"] = {h["name"]: [h["served"], h["streaks"]] for h in m["pplHeat"]}
     out["teams"] = {t["short"]: {"ns": sorted(t["notScheduled"]), "snm": sorted(t["schedNotMember"]),
                                  "cnt": {x["name"]: [x["n"], x["last"], x["nPos"]] for x in t["members"]},
-                                 "sched": t["scheduled"], "total": t["total"]} for t in m["teams"]}
+                                 "sched": t["scheduled"], "total": t["total"], "unk": sorted(t["unknownPos"])} for t in m["teams"]}
     out["kpi"] = m["kpi"]
     return out
 
@@ -192,6 +218,7 @@ CASES = {
     "combo": {"from": "2026-09-13", "to": "2026-11-15", "team": "Vocal", "pos": ["Líder 1", "Tenor"], "q": "a", "pend": False},
     "vazio": {"from": FIRST, "to": LAST, "q": "zzzz"},
     "um_domingo": {"from": "2026-10-04", "to": "2026-10-04"},
+    "vocal_tenor": {"from": FIRST, "to": LAST, "team": "Vocal", "pos": ["Tenor"]},
     "todos_baixo": {"from": FIRST, "to": LAST, "pos": ["Baixo"]},
     "todos_soprano": {"from": FIRST, "to": LAST, "pos": ["Soprano"]},
     "todos_baixo_soprano": {"from": FIRST, "to": LAST, "pos": ["Baixo", "Soprano"]},
@@ -226,11 +253,26 @@ for _case, _want in (("todos_baixo", ["Banda"]), ("todos_soprano", ["Vocal"]), (
     _got = [t["short"] for t in NODE[_case]["teams"]]
     if _got != _want:
         bad("times por posição", _case, _got, _want)
-# não escalados não depende do filtro de posição (o Planning não informa a posição por membro)
-_nb = {t["short"]: t for t in NODE["banda_baixo"]["teams"]}["Banda"]["notScheduled"]
-_nd = {t["short"]: t for t in NODE["defaults"]["teams"]}["Banda"]["notScheduled"]
-if _nb != _nd:
-    bad("posição", "Banda não escalados com Baixo difere do sem filtro", _nb, _nd)
+# filtro de posição nos cartões dos times (valores esperados, calculados à parte)
+def _team(case, short):
+    return {t["short"]: t for t in NODE[case]["teams"]}[short]
+
+
+_bx = _team("todos_baixo", "Banda")
+_baixo = sorted(n for n in {a["name"] for s in SUN for a in s["people"] if a["team"] == "Banda" and a["position"] == "Baixo" and a["status"] != "N"}
+                if n in next(t for t in data["teams"] if t["short"] == "Banda")["members"])
+if _baixo != ["Fabian Frasson", "Felipe Nunes", "João Pedro Alves", "Pedro Henrique Soares"]:
+    bad("posição", "membros que já tocaram Baixo", _baixo)
+if (_bx["total"], _bx["scheduled"], _bx["notScheduled"], _bx["unknownPos"]) != (4, 4, [], ["Brayan Smith"]):
+    bad("posição", "Banda/Baixo", _bx["total"], _bx["scheduled"], _bx["notScheduled"], _bx["unknownPos"])
+_vt = _team("vocal_tenor", "Vocal")
+_vk = known_positions(next(t for t in data["teams"] if t["short"] == "Vocal"))
+if _vt["total"] != sum(1 for v in _vk.values() if "Tenor" in v) or _vt["unknownPos"] != ["Pollyanna Sá", "Rafael Ribeiro"]:
+    bad("posição", "Vocal/Tenor", _vt["total"], _vt["unknownPos"])
+for _case, _team_n, _exp in (("defaults", "Banda", (19, 18, ["Brayan Smith"])), ("defaults", "Vocal", (27, 25, ["Pollyanna Sá", "Rafael Ribeiro"]))):
+    _x = _team(_case, _team_n)
+    if (_x["total"], _x["scheduled"], _x["notScheduled"]) != _exp or _x["unknownPos"]:
+        bad("sem filtro de posição", _team_n, _x["total"], _x["scheduled"], _x["notScheduled"], _x["unknownPos"])
 
 # ---------------------------------------------------------------- (c) regressão x relatório antigo
 MES = {"Aug": 8, "Sept": 9, "Oct": 10, "Nov": 11}
