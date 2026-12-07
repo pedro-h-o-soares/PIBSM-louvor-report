@@ -1,0 +1,118 @@
+{
+ "service_type_id": "1802198",
+ "service_type_name": "Culto de Domingo - PADRÃO",
+ "start_date": "2026-08-09",
+ "analysis_teams": {
+  "Banda | PIB Santa Mônica": "Banda",
+  "Vocal | PIB Santa Mônica": "Vocal"
+ },
+ "position_map": {
+  "Electric Guitar": "Guitarra",
+  "Choir": "__choir__"
+ },
+ "choir_overrides": {
+  "Gilson Pinto": "Tenor",
+  "Ludmilla Alves": "Soprano"
+ },
+ "choir_rule": "Choir vira a voz mais frequente da pessoa (Soprano/Contralto/Tenor) no histórico; se não houver, usa choir_overrides; se ainda não houver, 'Tenor' e gera aviso.",
+ "position_order": [
+  "Líder 1",
+  "Líder 2",
+  "MD",
+  "Violão",
+  "Guitarra",
+  "Baixo",
+  "Bateria",
+  "Teclado",
+  "Soprano",
+  "Contralto",
+  "Tenor"
+ ],
+ "team_positions": {
+  "Banda": [
+   "MD",
+   "Violão",
+   "Guitarra",
+   "Baixo",
+   "Bateria",
+   "Teclado"
+  ],
+  "Vocal": [
+   "Líder 1",
+   "Líder 2",
+   "Soprano",
+   "Contralto",
+   "Tenor"
+  ]
+ },
+ "name_fixes": {
+  "MaN Vasconcellos": "Max Vasconcellos"
+ },
+ "text_song_aliases": {
+  "Eu Navegarei": "Eu Navegarei",
+  "Tu És Soberano": "Tu És Soberano",
+  "Quero Louvar-Te": "Quero Louvar-Te",
+  "Jesus é o Rei": "Jesus é o Rei",
+  "Jesus Filho de Deus": "Jesus Filho de Deus",
+  "Jesus, o Plano Perfeito": "Jesus, O Plano Perfeito",
+  "A Ele A Glória": "A Ele A Glória",
+  "A Ele a Glória": "A Ele A Glória",
+  "Louvor e Honra": "Louvor e Honra",
+  "Arde Outra Vez": "Arde Outra Vez",
+  "Nossa Esperança - Ronaldinho": "Nossa Esperança",
+  "Nossa Esperança - Tema da Igreja": "Nossa Esperança",
+  "Tão Bom - Ronaldinho": "Tão Bom"
+ },
+ "registered_songs_extra": [
+  "Louvor e Honra",
+  "Jesus, O Plano Perfeito"
+ ],
+ "non_song_items": [
+  "New Item",
+  "Regressiva",
+  "Mensagem",
+  "Avisos",
+  "Encerramento e Benção",
+  "Elemento Especial",
+  "PALAVRA DO OFERTÓRIO + ORAÇÃO",
+  "Oração de Intercessão",
+  "Continuação da Música 3",
+  "Momento Missionário",
+  "Apresentação de Bebês",
+  "Apresentação de Bebê",
+  "CELEBRAÇÃO DA CEIA DO SENHOR",
+  "Celebração da Ceia do Senhor",
+  "Celebração de Ceia",
+  "Celebração de Ceia do Senhor",
+  "Apelo",
+  "VÍDEO DAS CRIANÇAS",
+  "Entrega do Certificado do Discipulado",
+  "Homenagem aos Diáconos",
+  "Intervenção de Natal",
+  "MUSICAL"
+ ],
+ "non_song_patterns": [
+  "^Música \\d+$"
+ ],
+ "ignored_event_kinds": [
+  "Momento missionário",
+  "Apresentação de bebês",
+  "Apelo",
+  "Vídeo das crianças",
+  "Entrega de certificado",
+  "Homenagem aos diáconos"
+ ],
+ "special_event_hints": [
+  "Ceia",
+  "Teatro",
+  "Coral",
+  "Cantata",
+  "Musical",
+  "Batismo",
+  "Gravação",
+  "Mês da Música",
+  "Natal",
+  "Páscoa",
+  "Peça"
+ ]
+}

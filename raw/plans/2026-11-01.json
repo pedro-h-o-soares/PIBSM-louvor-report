@@ -1,0 +1,195 @@
+{
+ "plan_id": "91411646",
+ "date": "2026-11-01",
+ "title": "Início do Mês da Música - Culto de Ceia do Senhor",
+ "items": [
+  {
+   "type": "header",
+   "title": "CULTO DE DOMINGO - MANHÃ"
+  },
+  {
+   "type": "header",
+   "title": "REGRESSIVA"
+  },
+  {
+   "type": "item",
+   "title": "Regressiva"
+  },
+  {
+   "type": "header",
+   "title": "LOUVOR E ADORAÇÃO"
+  },
+  {
+   "type": "song",
+   "title": "Graças Dou"
+  },
+  {
+   "type": "song",
+   "title": "Graça"
+  },
+  {
+   "type": "header",
+   "title": "DEDICAÇÃO DE VIDAS E BENS"
+  },
+  {
+   "type": "item",
+   "title": "PALAVRA DO OFERTÓRIO + ORAÇÃO"
+  },
+  {
+   "type": "song",
+   "title": "É o Teu Povo"
+  },
+  {
+   "type": "header",
+   "title": "MENSAGEM E CONSAGRAÇÃO"
+  },
+  {
+   "type": "item",
+   "title": "Celebração de Ceia"
+  },
+  {
+   "type": "song",
+   "title": "Quebrantado"
+  },
+  {
+   "type": "item",
+   "title": "Mensagem"
+  },
+  {
+   "type": "song",
+   "title": "É o Teu Povo"
+  },
+  {
+   "type": "item",
+   "title": "Avisos"
+  },
+  {
+   "type": "item",
+   "title": "Encerramento e Benção"
+  },
+  {
+   "type": "header",
+   "title": "CUL DE DOMINGO - NOITE"
+  },
+  {
+   "type": "header",
+   "title": "REGRESSIVA"
+  },
+  {
+   "type": "item",
+   "title": "Regressiva"
+  },
+  {
+   "type": "header",
+   "title": "LOUVOR E ADORAÇÃO"
+  },
+  {
+   "type": "song",
+   "title": "Tu És Bom"
+  },
+  {
+   "type": "song",
+   "title": "Graça"
+  },
+  {
+   "type": "song",
+   "title": "Bondade de Deus"
+  },
+  {
+   "type": "header",
+   "title": "DEDICAÇÃO DE VIDAS E BENS"
+  },
+  {
+   "type": "item",
+   "title": "Elemento Especial"
+  },
+  {
+   "type": "item",
+   "title": "PALAVRA DO OFERTÓRIO + ORAÇÃO"
+  },
+  {
+   "type": "song",
+   "title": "Ousado Amor"
+  },
+  {
+   "type": "song",
+   "title": "O Amor De Deus (Logo Eu)"
+  },
+  {
+   "type": "header",
+   "title": "MENSAGEM E CONSAGRAÇÃO"
+  },
+  {
+   "type": "item",
+   "title": "Mensagem"
+  },
+  {
+   "type": "song",
+   "title": "O Amor De Deus (Logo Eu)"
+  },
+  {
+   "type": "item",
+   "title": "Avisos"
+  },
+  {
+   "type": "item",
+   "title": "Encerramento e Benção"
+  }
+ ],
+ "people": [
+  {
+   "name": "Wellington Pizoni",
+   "team": "Vocal | PIB Santa Mônica",
+   "position": "Líder 1",
+   "status": "confirmed"
+  },
+  {
+   "name": "Paulo Vieira",
+   "team": "Vocal | PIB Santa Mônica",
+   "position": "Tenor",
+   "status": "confirmed"
+  },
+  {
+   "name": "Larissa Donadia",
+   "team": "Vocal | PIB Santa Mônica",
+   "position": "Soprano",
+   "status": "confirmed"
+  },
+  {
+   "name": "Josy Marçal",
+   "team": "Vocal | PIB Santa Mônica",
+   "position": "Contralto",
+   "status": "confirmed"
+  },
+  {
+   "name": "Felipe Nunes",
+   "team": "Banda | PIB Santa Mônica",
+   "position": "Baixo",
+   "status": "confirmed"
+  },
+  {
+   "name": "Rafael Pratti",
+   "team": "Banda | PIB Santa Mônica",
+   "position": "Violão",
+   "status": "confirmed"
+  },
+  {
+   "name": "Vitor Formiga",
+   "team": "Banda | PIB Santa Mônica",
+   "position": "Bateria",
+   "status": "confirmed"
+  },
+  {
+   "name": "João Pedro Alves",
+   "team": "Banda | PIB Santa Mônica",
+   "position": "Teclado",
+   "status": "confirmed"
+  },
+  {
+   "name": "Pedro Henrique Soares",
+   "team": "Banda | PIB Santa Mônica",
+   "position": "MD",
+   "status": "confirmed"
+  }
+ ]
+}

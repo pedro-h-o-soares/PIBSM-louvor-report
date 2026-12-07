@@ -1,0 +1,135 @@
+{
+ "plan_id": "91411601",
+ "date": "2026-08-30",
+ "title": null,
+ "items": [
+  {
+   "type": "header",
+   "title": "CULTO DE DOMINGO - MANHÃ"
+  },
+  {
+   "type": "header",
+   "title": "REGRESSIVA"
+  },
+  {
+   "type": "item",
+   "title": "New Item"
+  },
+  {
+   "type": "header",
+   "title": "LOUVOR E ADORAÇÃO"
+  },
+  {
+   "type": "song",
+   "title": "Rendição"
+  },
+  {
+   "type": "song",
+   "title": "Único"
+  },
+  {
+   "type": "header",
+   "title": "DEDICAÇÃO DE VIDAS E BENS"
+  },
+  {
+   "type": "item",
+   "title": "PALAVRA DO OFERTÓRIO + ORAÇÃO"
+  },
+  {
+   "type": "song",
+   "title": "Ele é Exaltado"
+  },
+  {
+   "type": "header",
+   "title": "MENSAGEM E CONSAGRAÇÃO"
+  },
+  {
+   "type": "item",
+   "title": "Mensagem"
+  },
+  {
+   "type": "song",
+   "title": "Único"
+  },
+  {
+   "type": "item",
+   "title": "Avisos"
+  },
+  {
+   "type": "item",
+   "title": "Encerramento e Benção"
+  },
+  {
+   "type": "header",
+   "title": "CUL DE DOMINGO - NOITE"
+  },
+  {
+   "type": "header",
+   "title": "REGRESSIVA"
+  },
+  {
+   "type": "item",
+   "title": "New Item"
+  },
+  {
+   "type": "header",
+   "title": "LOUVOR E ADORAÇÃO"
+  },
+  {
+   "type": "song",
+   "title": "Eu Vou Construir"
+  },
+  {
+   "type": "song",
+   "title": "Único"
+  },
+  {
+   "type": "song",
+   "title": "Eu Me Rendo (I Surrender)"
+  },
+  {
+   "type": "header",
+   "title": "DEDICAÇÃO DE VIDAS E BENS"
+  },
+  {
+   "type": "item",
+   "title": "PALAVRA DO OFERTÓRIO + ORAÇÃO"
+  },
+  {
+   "type": "item",
+   "title": "Eu Navegarei"
+  },
+  {
+   "type": "song",
+   "title": "Tua Unção (Além do Véu)"
+  },
+  {
+   "type": "header",
+   "title": "MENSAGEM E CONSAGRAÇÃO"
+  },
+  {
+   "type": "item",
+   "title": "Mensagem"
+  },
+  {
+   "type": "song",
+   "title": "Eu Me Rendo (I Surrender)"
+  },
+  {
+   "type": "item",
+   "title": "Avisos"
+  },
+  {
+   "type": "item",
+   "title": "Encerramento e Benção"
+  }
+ ],
+ "people": [
+  {
+   "name": "Wendell Barros",
+   "team": "Comunicação",
+   "position": "Som",
+   "status": "confirmed"
+  }
+ ]
+}

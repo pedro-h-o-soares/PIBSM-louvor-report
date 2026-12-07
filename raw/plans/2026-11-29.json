@@ -1,0 +1,189 @@
+{
+ "plan_id": "91411660",
+ "date": "2026-11-29",
+ "title": null,
+ "items": [
+  {
+   "type": "header",
+   "title": "CULTO DE DOMINGO - MANHÃ"
+  },
+  {
+   "type": "header",
+   "title": "REGRESSIVA"
+  },
+  {
+   "type": "item",
+   "title": "New Item"
+  },
+  {
+   "type": "header",
+   "title": "LOUVOR E ADORAÇÃO"
+  },
+  {
+   "type": "song",
+   "title": "Louvor e Glória"
+  },
+  {
+   "type": "song",
+   "title": "Clamo Jesus"
+  },
+  {
+   "type": "header",
+   "title": "DEDICAÇÃO DE VIDAS E BENS"
+  },
+  {
+   "type": "item",
+   "title": "PALAVRA DO OFERTÓRIO + ORAÇÃO"
+  },
+  {
+   "type": "song",
+   "title": "Grande É O Senhor"
+  },
+  {
+   "type": "header",
+   "title": "MENSAGEM E CONSAGRAÇÃO"
+  },
+  {
+   "type": "item",
+   "title": "Mensagem"
+  },
+  {
+   "type": "song",
+   "title": "Grande É O Senhor"
+  },
+  {
+   "type": "item",
+   "title": "Avisos"
+  },
+  {
+   "type": "item",
+   "title": "Encerramento e Benção"
+  },
+  {
+   "type": "header",
+   "title": "CUL DE DOMINGO - NOITE"
+  },
+  {
+   "type": "header",
+   "title": "REGRESSIVA"
+  },
+  {
+   "type": "item",
+   "title": "New Item"
+  },
+  {
+   "type": "header",
+   "title": "LOUVOR E ADORAÇÃO"
+  },
+  {
+   "type": "song",
+   "title": "Filho Do Deus Vivo"
+  },
+  {
+   "type": "song",
+   "title": "Nosso Deus"
+  },
+  {
+   "type": "song",
+   "title": "O Grande Eu Sou"
+  },
+  {
+   "type": "header",
+   "title": "DEDICAÇÃO DE VIDAS E BENS"
+  },
+  {
+   "type": "item",
+   "title": "PALAVRA DO OFERTÓRIO + ORAÇÃO"
+  },
+  {
+   "type": "song",
+   "title": "Grande É O Senhor"
+  },
+  {
+   "type": "song",
+   "title": "Toma o Meu Coração"
+  },
+  {
+   "type": "header",
+   "title": "MENSAGEM E CONSAGRAÇÃO"
+  },
+  {
+   "type": "item",
+   "title": "Mensagem"
+  },
+  {
+   "type": "song",
+   "title": "Toma o Meu Coração"
+  },
+  {
+   "type": "item",
+   "title": "Avisos"
+  },
+  {
+   "type": "item",
+   "title": "Encerramento e Benção"
+  }
+ ],
+ "people": [
+  {
+   "name": "Anderson Paes",
+   "team": "Vocal | PIB Santa Mônica",
+   "position": "Líder 1",
+   "status": "confirmed"
+  },
+  {
+   "name": "Eduardo Koury",
+   "team": "Banda | PIB Santa Mônica",
+   "position": "Bateria",
+   "status": "declined"
+  },
+  {
+   "name": "Rafael Pratti",
+   "team": "Banda | PIB Santa Mônica",
+   "position": "Violão",
+   "status": "confirmed"
+  },
+  {
+   "name": "João Pedro Alves",
+   "team": "Banda | PIB Santa Mônica",
+   "position": "Baixo",
+   "status": "confirmed"
+  },
+  {
+   "name": "Drielle Pratti",
+   "team": "Vocal | PIB Santa Mônica",
+   "position": "Soprano",
+   "status": "confirmed"
+  },
+  {
+   "name": "Thainara Ricarte",
+   "team": "Vocal | PIB Santa Mônica",
+   "position": "Contralto",
+   "status": "confirmed"
+  },
+  {
+   "name": "Eiji Taguti",
+   "team": "Banda | PIB Santa Mônica",
+   "position": "Bateria",
+   "status": "confirmed"
+  },
+  {
+   "name": "Mateus Scheppa",
+   "team": "Vocal | PIB Santa Mônica",
+   "position": "Tenor",
+   "status": "confirmed"
+  },
+  {
+   "name": "Guilherme Vianna",
+   "team": "Banda | PIB Santa Mônica",
+   "position": "Teclado",
+   "status": "confirmed"
+  },
+  {
+   "name": "Guilherme Vianna",
+   "team": "Banda | PIB Santa Mônica",
+   "position": "MD",
+   "status": "confirmed"
+  }
+ ]
+}

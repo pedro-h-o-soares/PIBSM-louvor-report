@@ -1,0 +1,9 @@
+{
+  "outputDirectory": "site",
+  "buildCommand": null,
+  "framework": null,
+  "headers": [
+    { "source": "/(.*)", "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }] },
+    { "source": "/data.json", "headers": [{ "key": "Cache-Control", "value": "no-cache" }] }
+  ]
+}

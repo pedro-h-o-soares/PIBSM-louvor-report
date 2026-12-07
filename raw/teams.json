@@ -1,0 +1,77 @@
+{
+ "fetched_at": "2026-12-07",
+ "teams": [
+  {
+   "id": "7450807",
+   "name": "Banda | PIB Santa Mônica",
+   "short": "Banda",
+   "members": [
+    "Pedro Henrique Soares",
+    "Fabian Frasson",
+    "João Pedro Alves",
+    "Ana Clara Scheppa",
+    "Edson Farias",
+    "Felipe Nunes",
+    "Eiji Taguti",
+    "Vitor Formiga",
+    "Eduardo Koury",
+    "Ronaldo Coutinho",
+    "Silas Campos",
+    "William Tomazini",
+    "Brayan Smith",
+    "Lucas Lourenço",
+    "Guilherme Vianna",
+    "Marcos Junior",
+    "Rafael Pratti",
+    "Matheu Costa",
+    "Bismarque Gomes"
+   ]
+  },
+  {
+   "id": "7450809",
+   "name": "Vocal | PIB Santa Mônica",
+   "short": "Vocal",
+   "members": [
+    "Ludmilla Alves",
+    "Thainara Ricarte",
+    "Lucimara Barros",
+    "Monica Simplicio",
+    "Drielle Pratti",
+    "Lívia Soares",
+    "Josy Marçal",
+    "Wellington Pizoni",
+    "Guilherme Vianna",
+    "Ronaldo Coutinho",
+    "Eneildo Lino",
+    "Max Vasconcellos",
+    "Anderson Paes",
+    "Katiana Taguti",
+    "Pollyanna Sá",
+    "Luziane Vicente",
+    "Thais Ricarte",
+    "Larissa Donadia",
+    "Renata Fernandes",
+    "Helena Santos",
+    "Flávia Vimercati",
+    "Cristiana Ferreira",
+    "Gilson Pinto",
+    "Mateus Scheppa",
+    "Rafael Ribeiro",
+    "Vinícius Batista",
+    "Paulo Vieira"
+   ]
+  },
+  {
+   "id": "7450811",
+   "name": "Comunicação",
+   "short": "Comunicação",
+   "members": []
+  },
+  {
+   "id": "7452904",
+   "name": "Pastor/Eclesiástico",
+   "short": "Pastor/Eclesiástico",
+   "members": []
+  }
+ ]
+}

@@ -1,0 +1,183 @@
+{
+ "plan_id": "91411644",
+ "date": "2026-10-18",
+ "title": null,
+ "items": [
+  {
+   "type": "header",
+   "title": "CULTO DE DOMINGO - MANHÃ"
+  },
+  {
+   "type": "header",
+   "title": "REGRESSIVA"
+  },
+  {
+   "type": "item",
+   "title": "New Item"
+  },
+  {
+   "type": "header",
+   "title": "LOUVOR E ADORAÇÃO"
+  },
+  {
+   "type": "song",
+   "title": "Lá"
+  },
+  {
+   "type": "song",
+   "title": "Grato Sou"
+  },
+  {
+   "type": "header",
+   "title": "DEDICAÇÃO DE VIDAS E BENS"
+  },
+  {
+   "type": "item",
+   "title": "PALAVRA DO OFERTÓRIO + ORAÇÃO"
+  },
+  {
+   "type": "song",
+   "title": "Rendição"
+  },
+  {
+   "type": "header",
+   "title": "MENSAGEM E CONSAGRAÇÃO"
+  },
+  {
+   "type": "item",
+   "title": "Mensagem"
+  },
+  {
+   "type": "song",
+   "title": "Rendição"
+  },
+  {
+   "type": "item",
+   "title": "Avisos"
+  },
+  {
+   "type": "item",
+   "title": "Encerramento e Benção"
+  },
+  {
+   "type": "header",
+   "title": "CUL DE DOMINGO - NOITE"
+  },
+  {
+   "type": "header",
+   "title": "REGRESSIVA"
+  },
+  {
+   "type": "item",
+   "title": "New Item"
+  },
+  {
+   "type": "header",
+   "title": "LOUVOR E ADORAÇÃO"
+  },
+  {
+   "type": "song",
+   "title": "Quão Grande És Tu - HCC"
+  },
+  {
+   "type": "song",
+   "title": "Grato Sou"
+  },
+  {
+   "type": "song",
+   "title": "Promessas"
+  },
+  {
+   "type": "header",
+   "title": "DEDICAÇÃO DE VIDAS E BENS"
+  },
+  {
+   "type": "item",
+   "title": "PALAVRA DO OFERTÓRIO + ORAÇÃO"
+  },
+  {
+   "type": "song",
+   "title": "Vida aos Sepulcros"
+  },
+  {
+   "type": "song",
+   "title": "Clamo Jesus"
+  },
+  {
+   "type": "header",
+   "title": "MENSAGEM E CONSAGRAÇÃO"
+  },
+  {
+   "type": "item",
+   "title": "Mensagem"
+  },
+  {
+   "type": "song",
+   "title": "Clamo Jesus"
+  },
+  {
+   "type": "item",
+   "title": "Avisos"
+  },
+  {
+   "type": "item",
+   "title": "Encerramento e Benção"
+  }
+ ],
+ "people": [
+  {
+   "name": "Max Vasconcellos",
+   "team": "Vocal | PIB Santa Mônica",
+   "position": "Líder 1",
+   "status": "unconfirmed"
+  },
+  {
+   "name": "Matheu Costa",
+   "team": "Banda | PIB Santa Mônica",
+   "position": "Violão",
+   "status": "confirmed"
+  },
+  {
+   "name": "Edson Farias",
+   "team": "Banda | PIB Santa Mônica",
+   "position": "Bateria",
+   "status": "confirmed"
+  },
+  {
+   "name": "Pedro Henrique Soares",
+   "team": "Banda | PIB Santa Mônica",
+   "position": "MD",
+   "status": "confirmed"
+  },
+  {
+   "name": "Fabian Frasson",
+   "team": "Banda | PIB Santa Mônica",
+   "position": "Baixo",
+   "status": "confirmed"
+  },
+  {
+   "name": "Lívia Soares",
+   "team": "Vocal | PIB Santa Mônica",
+   "position": "Contralto",
+   "status": "confirmed"
+  },
+  {
+   "name": "Guilherme Vianna",
+   "team": "Vocal | PIB Santa Mônica",
+   "position": "Líder 2",
+   "status": "confirmed"
+  },
+  {
+   "name": "Ludmilla Alves",
+   "team": "Vocal | PIB Santa Mônica",
+   "position": "Choir",
+   "status": "confirmed"
+  },
+  {
+   "name": "Silas Campos",
+   "team": "Banda | PIB Santa Mônica",
+   "position": "Electric Guitar",
+   "status": "unconfirmed"
+  }
+ ]
+}

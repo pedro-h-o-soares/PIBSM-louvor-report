@@ -1,0 +1,1537 @@
+{
+ "generated_at": "2026-12-07",
+ "period": {
+  "first": "2026-08-09",
+  "last": "2026-11-29"
+ },
+ "sundays": [
+  {
+   "date": "2026-08-09",
+   "label": "09/ago",
+   "title": "",
+   "songs": [],
+   "people": [],
+   "events": []
+  },
+  {
+   "date": "2026-08-16",
+   "label": "16/ago",
+   "title": "Volta do Acampamento dos Jovens (noite)",
+   "songs": [],
+   "people": [],
+   "events": []
+  },
+  {
+   "date": "2026-08-23",
+   "label": "23/ago",
+   "title": "",
+   "songs": [
+    {
+     "name": "Emaús",
+     "linked": true
+    },
+    {
+     "name": "Graças Dou",
+     "linked": true
+    },
+    {
+     "name": "Nosso Deus é Poderoso",
+     "linked": true
+    },
+    {
+     "name": "O Grande Eu Sou",
+     "linked": true
+    },
+    {
+     "name": "Rendido Estou",
+     "linked": true
+    },
+    {
+     "name": "Tua Igreja Canta",
+     "linked": true
+    },
+    {
+     "name": "Vitorioso És",
+     "linked": true
+    }
+   ],
+   "people": [
+    {
+     "name": "Guilherme Vianna",
+     "team": "Vocal",
+     "position": "Líder 1",
+     "status": "S"
+    }
+   ],
+   "events": []
+  },
+  {
+   "date": "2026-08-30",
+   "label": "30/ago",
+   "title": "",
+   "songs": [
+    {
+     "name": "Ele é Exaltado",
+     "linked": true
+    },
+    {
+     "name": "Eu Me Rendo (I Surrender)",
+     "linked": true
+    },
+    {
+     "name": "Eu Navegarei",
+     "linked": false
+    },
+    {
+     "name": "Eu Vou Construir",
+     "linked": true
+    },
+    {
+     "name": "Rendição",
+     "linked": true
+    },
+    {
+     "name": "Tua Unção (Além do Véu)",
+     "linked": true
+    },
+    {
+     "name": "Único",
+     "linked": true
+    }
+   ],
+   "people": [],
+   "events": []
+  },
+  {
+   "date": "2026-09-06",
+   "label": "06/set",
+   "title": "",
+   "songs": [
+    {
+     "name": "A Ele A Glória",
+     "linked": false
+    },
+    {
+     "name": "Jesus Em Tua Presença",
+     "linked": true
+    },
+    {
+     "name": "Jesus Filho de Deus",
+     "linked": false
+    },
+    {
+     "name": "Jesus é o Rei",
+     "linked": false
+    },
+    {
+     "name": "Jesus, O Plano Perfeito",
+     "linked": false
+    },
+    {
+     "name": "Nosso Deus é Poderoso",
+     "linked": true
+    },
+    {
+     "name": "Quero Louvar-Te",
+     "linked": false
+    },
+    {
+     "name": "Tu És Soberano",
+     "linked": false
+    }
+   ],
+   "people": [
+    {
+     "name": "Katiana Taguti",
+     "team": "Vocal",
+     "position": "Líder 1",
+     "status": "S"
+    }
+   ],
+   "events": []
+  },
+  {
+   "date": "2026-09-13",
+   "label": "13/set",
+   "title": "Gravação do Vídeo Institucional",
+   "songs": [
+    {
+     "name": "Arde Outra Vez",
+     "linked": false
+    },
+    {
+     "name": "Deus Forte",
+     "linked": true
+    },
+    {
+     "name": "Em nome de Jesus",
+     "linked": true
+    },
+    {
+     "name": "Escape",
+     "linked": true
+    },
+    {
+     "name": "Graças Dou (PIBC)",
+     "linked": true
+    },
+    {
+     "name": "Louvor e Honra",
+     "linked": false
+    },
+    {
+     "name": "Nosso Deus",
+     "linked": true
+    },
+    {
+     "name": "Nuvem de Glória",
+     "linked": true
+    },
+    {
+     "name": "Quebrantado",
+     "linked": true
+    },
+    {
+     "name": "Tua Graça Me Basta",
+     "linked": true
+    }
+   ],
+   "people": [],
+   "events": [
+    "Gravação do vídeo institucional",
+    "Ceia do Senhor"
+   ]
+  },
+  {
+   "date": "2026-09-20",
+   "label": "20/set",
+   "title": "",
+   "songs": [
+    {
+     "name": "Clamo Jesus",
+     "linked": true
+    },
+    {
+     "name": "Deus Está Perto de Nós",
+     "linked": true
+    },
+    {
+     "name": "Graças Dou",
+     "linked": true
+    },
+    {
+     "name": "Jehova Jireh",
+     "linked": true
+    },
+    {
+     "name": "Louvor e Glória",
+     "linked": true
+    },
+    {
+     "name": "Lá",
+     "linked": true
+    },
+    {
+     "name": "Vitorioso És",
+     "linked": true
+    }
+   ],
+   "people": [
+    {
+     "name": "Wellington Pizoni",
+     "team": "Vocal",
+     "position": "Líder 1",
+     "status": "S"
+    }
+   ],
+   "events": []
+  },
+  {
+   "date": "2026-09-27",
+   "label": "27/set",
+   "title": "",
+   "songs": [
+    {
+     "name": "Estamos de Pé",
+     "linked": true
+    },
+    {
+     "name": "Jesus Em Tua Presença",
+     "linked": true
+    },
+    {
+     "name": "Nossa Esperança",
+     "linked": false
+    },
+    {
+     "name": "Nosso Deus é Poderoso",
+     "linked": true
+    },
+    {
+     "name": "Ousado Amor",
+     "linked": true
+    },
+    {
+     "name": "Rendido Estou",
+     "linked": true
+    },
+    {
+     "name": "Tu És Deus (A Ele)",
+     "linked": true
+    },
+    {
+     "name": "Vida aos Sepulcros",
+     "linked": true
+    }
+   ],
+   "people": [
+    {
+     "name": "Pedro Henrique Soares",
+     "team": "Banda",
+     "position": "MD",
+     "status": "S"
+    },
+    {
+     "name": "Pedro Henrique Soares",
+     "team": "Banda",
+     "position": "Baixo",
+     "status": "S"
+    },
+    {
+     "name": "Vitor Formiga",
+     "team": "Banda",
+     "position": "Bateria",
+     "status": "S"
+    },
+    {
+     "name": "Ronaldo Coutinho",
+     "team": "Vocal",
+     "position": "Líder 1",
+     "status": "S"
+    },
+    {
+     "name": "Lívia Soares",
+     "team": "Vocal",
+     "position": "Tenor",
+     "status": "S"
+    }
+   ],
+   "events": []
+  },
+  {
+   "date": "2026-10-04",
+   "label": "04/out",
+   "title": "",
+   "songs": [
+    {
+     "name": "A Ti Oramos",
+     "linked": true
+    },
+    {
+     "name": "Agnus Dei",
+     "linked": true
+    },
+    {
+     "name": "Deus Está Perto de Nós",
+     "linked": true
+    },
+    {
+     "name": "Maranata",
+     "linked": true
+    },
+    {
+     "name": "Rude Cruz",
+     "linked": true
+    },
+    {
+     "name": "Santo Pra Sempre",
+     "linked": true
+    },
+    {
+     "name": "Tua Igreja Canta",
+     "linked": true
+    }
+   ],
+   "people": [
+    {
+     "name": "Pedro Henrique Soares",
+     "team": "Banda",
+     "position": "MD",
+     "status": "S"
+    },
+    {
+     "name": "Bismarque Gomes",
+     "team": "Banda",
+     "position": "Violão",
+     "status": "S"
+    },
+    {
+     "name": "Lucas Lourenço",
+     "team": "Banda",
+     "position": "Guitarra",
+     "status": "S"
+    },
+    {
+     "name": "Felipe Nunes",
+     "team": "Banda",
+     "position": "Baixo",
+     "status": "S"
+    },
+    {
+     "name": "Vitor Formiga",
+     "team": "Banda",
+     "position": "Bateria",
+     "status": "S"
+    },
+    {
+     "name": "João Pedro Alves",
+     "team": "Banda",
+     "position": "Teclado",
+     "status": "S"
+    },
+    {
+     "name": "Guilherme Vianna",
+     "team": "Vocal",
+     "position": "Líder 1",
+     "status": "S"
+    },
+    {
+     "name": "Josy Marçal",
+     "team": "Vocal",
+     "position": "Soprano",
+     "status": "S"
+    },
+    {
+     "name": "Paulo Vieira",
+     "team": "Vocal",
+     "position": "Contralto",
+     "status": "S"
+    },
+    {
+     "name": "Larissa Donadia",
+     "team": "Vocal",
+     "position": "Tenor",
+     "status": "S"
+    }
+   ],
+   "events": [
+    "Ceia do Senhor"
+   ]
+  },
+  {
+   "date": "2026-10-11",
+   "label": "11/out",
+   "title": "",
+   "songs": [
+    {
+     "name": "A Ti Oramos",
+     "linked": true
+    },
+    {
+     "name": "Castelo Forte",
+     "linked": true
+    },
+    {
+     "name": "Clamo Jesus",
+     "linked": true
+    },
+    {
+     "name": "Graças Dou",
+     "linked": true
+    },
+    {
+     "name": "Jehova Jireh",
+     "linked": true
+    },
+    {
+     "name": "Rendido Estou",
+     "linked": true
+    },
+    {
+     "name": "Salmos 34 + Provai e Vede",
+     "linked": true
+    },
+    {
+     "name": "Vou Te Alegrar",
+     "linked": true
+    }
+   ],
+   "people": [
+    {
+     "name": "Guilherme Vianna",
+     "team": "Banda",
+     "position": "MD",
+     "status": "S"
+    },
+    {
+     "name": "Bismarque Gomes",
+     "team": "Banda",
+     "position": "Violão",
+     "status": "S"
+    },
+    {
+     "name": "William Tomazini",
+     "team": "Banda",
+     "position": "Guitarra",
+     "status": "S"
+    },
+    {
+     "name": "Fabian Frasson",
+     "team": "Banda",
+     "position": "Baixo",
+     "status": "S"
+    },
+    {
+     "name": "Eiji Taguti",
+     "team": "Banda",
+     "position": "Bateria",
+     "status": "S"
+    },
+    {
+     "name": "Guilherme Vianna",
+     "team": "Banda",
+     "position": "Teclado",
+     "status": "S"
+    },
+    {
+     "name": "Katiana Taguti",
+     "team": "Vocal",
+     "position": "Líder 1",
+     "status": "S"
+    },
+    {
+     "name": "Cristiana Ferreira",
+     "team": "Vocal",
+     "position": "Soprano",
+     "status": "S"
+    },
+    {
+     "name": "Lucimara Barros",
+     "team": "Vocal",
+     "position": "Contralto",
+     "status": "S"
+    },
+    {
+     "name": "Flávia Vimercati",
+     "team": "Vocal",
+     "position": "Tenor",
+     "status": "S"
+    },
+    {
+     "name": "Gilson Pinto",
+     "team": "Vocal",
+     "position": "Tenor",
+     "status": "S"
+    }
+   ],
+   "events": []
+  },
+  {
+   "date": "2026-10-18",
+   "label": "18/out",
+   "title": "",
+   "songs": [
+    {
+     "name": "Clamo Jesus",
+     "linked": true
+    },
+    {
+     "name": "Grato Sou",
+     "linked": true
+    },
+    {
+     "name": "Lá",
+     "linked": true
+    },
+    {
+     "name": "Promessas",
+     "linked": true
+    },
+    {
+     "name": "Quão Grande És Tu - HCC",
+     "linked": true
+    },
+    {
+     "name": "Rendição",
+     "linked": true
+    },
+    {
+     "name": "Vida aos Sepulcros",
+     "linked": true
+    }
+   ],
+   "people": [
+    {
+     "name": "Pedro Henrique Soares",
+     "team": "Banda",
+     "position": "MD",
+     "status": "S"
+    },
+    {
+     "name": "Matheu Costa",
+     "team": "Banda",
+     "position": "Violão",
+     "status": "S"
+    },
+    {
+     "name": "Silas Campos",
+     "team": "Banda",
+     "position": "Guitarra",
+     "status": "?"
+    },
+    {
+     "name": "Fabian Frasson",
+     "team": "Banda",
+     "position": "Baixo",
+     "status": "S"
+    },
+    {
+     "name": "Edson Farias",
+     "team": "Banda",
+     "position": "Bateria",
+     "status": "S"
+    },
+    {
+     "name": "Max Vasconcellos",
+     "team": "Vocal",
+     "position": "Líder 1",
+     "status": "?"
+    },
+    {
+     "name": "Guilherme Vianna",
+     "team": "Vocal",
+     "position": "Líder 2",
+     "status": "S"
+    },
+    {
+     "name": "Ludmilla Alves",
+     "team": "Vocal",
+     "position": "Soprano",
+     "status": "S"
+    },
+    {
+     "name": "Lívia Soares",
+     "team": "Vocal",
+     "position": "Contralto",
+     "status": "S"
+    }
+   ],
+   "events": []
+  },
+  {
+   "date": "2026-10-25",
+   "label": "25/out",
+   "title": "",
+   "songs": [
+    {
+     "name": "Bondade de Deus",
+     "linked": true
+    },
+    {
+     "name": "Castelo Forte",
+     "linked": true
+    },
+    {
+     "name": "Ele é Exaltado",
+     "linked": true
+    },
+    {
+     "name": "Estamos de Pé",
+     "linked": true
+    },
+    {
+     "name": "Jesus, O Plano Perfeito",
+     "linked": true
+    },
+    {
+     "name": "Maranata",
+     "linked": true
+    },
+    {
+     "name": "Nosso Deus é Poderoso",
+     "linked": true
+    },
+    {
+     "name": "Quão Grande És Tu - HCC",
+     "linked": true
+    }
+   ],
+   "people": [
+    {
+     "name": "Guilherme Vianna",
+     "team": "Banda",
+     "position": "MD",
+     "status": "S"
+    },
+    {
+     "name": "João Pedro Alves",
+     "team": "Banda",
+     "position": "Baixo",
+     "status": "S"
+    },
+    {
+     "name": "Eduardo Koury",
+     "team": "Banda",
+     "position": "Bateria",
+     "status": "S"
+    },
+    {
+     "name": "Guilherme Vianna",
+     "team": "Banda",
+     "position": "Teclado",
+     "status": "S"
+    },
+    {
+     "name": "Anderson Paes",
+     "team": "Vocal",
+     "position": "Líder 1",
+     "status": "S"
+    },
+    {
+     "name": "Luziane Vicente",
+     "team": "Vocal",
+     "position": "Soprano",
+     "status": "S"
+    },
+    {
+     "name": "Thainara Ricarte",
+     "team": "Vocal",
+     "position": "Contralto",
+     "status": "S"
+    },
+    {
+     "name": "Gilson Pinto",
+     "team": "Vocal",
+     "position": "Tenor",
+     "status": "S"
+    }
+   ],
+   "events": []
+  },
+  {
+   "date": "2026-11-01",
+   "label": "01/nov",
+   "title": "Início do Mês da Música - Culto de Ceia do Senhor",
+   "songs": [
+    {
+     "name": "Bondade de Deus",
+     "linked": true
+    },
+    {
+     "name": "Graça",
+     "linked": true
+    },
+    {
+     "name": "Graças Dou",
+     "linked": true
+    },
+    {
+     "name": "O Amor De Deus (Logo Eu)",
+     "linked": true
+    },
+    {
+     "name": "Ousado Amor",
+     "linked": true
+    },
+    {
+     "name": "Quebrantado",
+     "linked": true
+    },
+    {
+     "name": "Tu És Bom",
+     "linked": true
+    },
+    {
+     "name": "É o Teu Povo",
+     "linked": true
+    }
+   ],
+   "people": [
+    {
+     "name": "Pedro Henrique Soares",
+     "team": "Banda",
+     "position": "MD",
+     "status": "S"
+    },
+    {
+     "name": "Rafael Pratti",
+     "team": "Banda",
+     "position": "Violão",
+     "status": "S"
+    },
+    {
+     "name": "Felipe Nunes",
+     "team": "Banda",
+     "position": "Baixo",
+     "status": "S"
+    },
+    {
+     "name": "Vitor Formiga",
+     "team": "Banda",
+     "position": "Bateria",
+     "status": "S"
+    },
+    {
+     "name": "João Pedro Alves",
+     "team": "Banda",
+     "position": "Teclado",
+     "status": "S"
+    },
+    {
+     "name": "Wellington Pizoni",
+     "team": "Vocal",
+     "position": "Líder 1",
+     "status": "S"
+    },
+    {
+     "name": "Larissa Donadia",
+     "team": "Vocal",
+     "position": "Soprano",
+     "status": "S"
+    },
+    {
+     "name": "Josy Marçal",
+     "team": "Vocal",
+     "position": "Contralto",
+     "status": "S"
+    },
+    {
+     "name": "Paulo Vieira",
+     "team": "Vocal",
+     "position": "Tenor",
+     "status": "S"
+    }
+   ],
+   "events": [
+    "Início do Mês da Música",
+    "Ceia do Senhor"
+   ]
+  },
+  {
+   "date": "2026-11-08",
+   "label": "08/nov",
+   "title": "",
+   "songs": [
+    {
+     "name": "Grande É O Senhor",
+     "linked": true
+    },
+    {
+     "name": "Grato Sou (I Thank God)",
+     "linked": true
+    },
+    {
+     "name": "Lá",
+     "linked": true
+    },
+    {
+     "name": "Nosso Deus",
+     "linked": true
+    },
+    {
+     "name": "O Amor De Deus (Logo Eu)",
+     "linked": true
+    },
+    {
+     "name": "Quem Dizes Que Eu Sou",
+     "linked": true
+    },
+    {
+     "name": "Toma o Meu Coração",
+     "linked": true
+    },
+    {
+     "name": "Vida aos Sepulcros",
+     "linked": true
+    }
+   ],
+   "people": [
+    {
+     "name": "Guilherme Vianna",
+     "team": "Banda",
+     "position": "MD",
+     "status": "S"
+    },
+    {
+     "name": "Ana Clara Scheppa",
+     "team": "Banda",
+     "position": "Violão",
+     "status": "S"
+    },
+    {
+     "name": "Lucas Lourenço",
+     "team": "Banda",
+     "position": "Guitarra",
+     "status": "S"
+    },
+    {
+     "name": "Fabian Frasson",
+     "team": "Banda",
+     "position": "Baixo",
+     "status": "S"
+    },
+    {
+     "name": "Edson Farias",
+     "team": "Banda",
+     "position": "Bateria",
+     "status": "S"
+    },
+    {
+     "name": "Marcos Junior",
+     "team": "Banda",
+     "position": "Teclado",
+     "status": "S"
+    },
+    {
+     "name": "Eneildo Lino",
+     "team": "Vocal",
+     "position": "Líder 1",
+     "status": "S"
+    },
+    {
+     "name": "Renata Fernandes",
+     "team": "Vocal",
+     "position": "Soprano",
+     "status": "S"
+    },
+    {
+     "name": "Thais Ricarte",
+     "team": "Vocal",
+     "position": "Soprano",
+     "status": "S"
+    },
+    {
+     "name": "Monica Simplicio",
+     "team": "Vocal",
+     "position": "Contralto",
+     "status": "S"
+    },
+    {
+     "name": "Wellington Pizoni",
+     "team": "Vocal",
+     "position": "Tenor",
+     "status": "S"
+    }
+   ],
+   "events": []
+  },
+  {
+   "date": "2026-11-15",
+   "label": "15/nov",
+   "title": "",
+   "songs": [
+    {
+     "name": "Amém",
+     "linked": true
+    },
+    {
+     "name": "Estamos de Pé",
+     "linked": true
+    },
+    {
+     "name": "Graça",
+     "linked": true
+    },
+    {
+     "name": "Nossa Esperança",
+     "linked": false
+    },
+    {
+     "name": "Quem Dizes Que Eu Sou",
+     "linked": true
+    },
+    {
+     "name": "Tua Igreja Canta",
+     "linked": true
+    },
+    {
+     "name": "Tão Bom",
+     "linked": false
+    },
+    {
+     "name": "Vida aos Sepulcros",
+     "linked": true
+    }
+   ],
+   "people": [
+    {
+     "name": "Pedro Henrique Soares",
+     "team": "Banda",
+     "position": "MD",
+     "status": "S"
+    },
+    {
+     "name": "Ronaldo Coutinho",
+     "team": "Banda",
+     "position": "Violão",
+     "status": "S"
+    },
+    {
+     "name": "Lucas Lourenço",
+     "team": "Banda",
+     "position": "Guitarra",
+     "status": "S"
+    },
+    {
+     "name": "Pedro Henrique Soares",
+     "team": "Banda",
+     "position": "Baixo",
+     "status": "S"
+    },
+    {
+     "name": "Vitor Formiga",
+     "team": "Banda",
+     "position": "Bateria",
+     "status": "S"
+    },
+    {
+     "name": "Ronaldo Coutinho",
+     "team": "Vocal",
+     "position": "Líder 1",
+     "status": "S"
+    },
+    {
+     "name": "Helena Santos",
+     "team": "Vocal",
+     "position": "Soprano",
+     "status": "S"
+    },
+    {
+     "name": "Lívia Soares",
+     "team": "Vocal",
+     "position": "Contralto",
+     "status": "S"
+    },
+    {
+     "name": "Vinícius Batista",
+     "team": "Vocal",
+     "position": "Tenor",
+     "status": "S"
+    }
+   ],
+   "events": []
+  },
+  {
+   "date": "2026-11-22",
+   "label": "22/nov",
+   "title": "",
+   "songs": [
+    {
+     "name": "Castelo Forte",
+     "linked": true
+    },
+    {
+     "name": "Emaús",
+     "linked": true
+    },
+    {
+     "name": "Estamos de Pé",
+     "linked": true
+    },
+    {
+     "name": "Nada É Impossível",
+     "linked": true
+    },
+    {
+     "name": "Nosso Deus é Poderoso",
+     "linked": true
+    },
+    {
+     "name": "Tu És Deus (A Ele)",
+     "linked": true
+    },
+    {
+     "name": "Vós Criaturas",
+     "linked": true
+    }
+   ],
+   "people": [
+    {
+     "name": "William Tomazini",
+     "team": "Banda",
+     "position": "Violão",
+     "status": "S"
+    },
+    {
+     "name": "Jhonatas Almeida",
+     "team": "Banda",
+     "position": "Guitarra",
+     "status": "S"
+    },
+    {
+     "name": "Fabian Frasson",
+     "team": "Banda",
+     "position": "Baixo",
+     "status": "S"
+    },
+    {
+     "name": "Eduardo Koury",
+     "team": "Banda",
+     "position": "Bateria",
+     "status": "N"
+    },
+    {
+     "name": "Eiji Taguti",
+     "team": "Banda",
+     "position": "Bateria",
+     "status": "N"
+    },
+    {
+     "name": "Vitor Formiga",
+     "team": "Banda",
+     "position": "Bateria",
+     "status": "S"
+    },
+    {
+     "name": "João Pedro Alves",
+     "team": "Banda",
+     "position": "Teclado",
+     "status": "S"
+    },
+    {
+     "name": "Guilherme Vianna",
+     "team": "Vocal",
+     "position": "Líder 1",
+     "status": "S"
+    },
+    {
+     "name": "Ludmilla Alves",
+     "team": "Vocal",
+     "position": "Soprano",
+     "status": "S"
+    },
+    {
+     "name": "Lucimara Barros",
+     "team": "Vocal",
+     "position": "Contralto",
+     "status": "S"
+    },
+    {
+     "name": "Max Vasconcellos",
+     "team": "Vocal",
+     "position": "Tenor",
+     "status": "S"
+    }
+   ],
+   "events": []
+  },
+  {
+   "date": "2026-11-29",
+   "label": "29/nov",
+   "title": "",
+   "songs": [
+    {
+     "name": "Clamo Jesus",
+     "linked": true
+    },
+    {
+     "name": "Filho Do Deus Vivo",
+     "linked": true
+    },
+    {
+     "name": "Grande É O Senhor",
+     "linked": true
+    },
+    {
+     "name": "Louvor e Glória",
+     "linked": true
+    },
+    {
+     "name": "Nosso Deus",
+     "linked": true
+    },
+    {
+     "name": "O Grande Eu Sou",
+     "linked": true
+    },
+    {
+     "name": "Toma o Meu Coração",
+     "linked": true
+    }
+   ],
+   "people": [
+    {
+     "name": "Guilherme Vianna",
+     "team": "Banda",
+     "position": "MD",
+     "status": "S"
+    },
+    {
+     "name": "Rafael Pratti",
+     "team": "Banda",
+     "position": "Violão",
+     "status": "S"
+    },
+    {
+     "name": "João Pedro Alves",
+     "team": "Banda",
+     "position": "Baixo",
+     "status": "S"
+    },
+    {
+     "name": "Eduardo Koury",
+     "team": "Banda",
+     "position": "Bateria",
+     "status": "N"
+    },
+    {
+     "name": "Eiji Taguti",
+     "team": "Banda",
+     "position": "Bateria",
+     "status": "S"
+    },
+    {
+     "name": "Guilherme Vianna",
+     "team": "Banda",
+     "position": "Teclado",
+     "status": "S"
+    },
+    {
+     "name": "Anderson Paes",
+     "team": "Vocal",
+     "position": "Líder 1",
+     "status": "S"
+    },
+    {
+     "name": "Drielle Pratti",
+     "team": "Vocal",
+     "position": "Soprano",
+     "status": "S"
+    },
+    {
+     "name": "Thainara Ricarte",
+     "team": "Vocal",
+     "position": "Contralto",
+     "status": "S"
+    },
+    {
+     "name": "Mateus Scheppa",
+     "team": "Vocal",
+     "position": "Tenor",
+     "status": "S"
+    }
+   ],
+   "events": []
+  }
+ ],
+ "songs": {
+  "A Ele A Glória": {
+   "registered": false
+  },
+  "A Ti Oramos": {
+   "registered": true
+  },
+  "Agnus Dei": {
+   "registered": true
+  },
+  "Amém": {
+   "registered": true
+  },
+  "Arde Outra Vez": {
+   "registered": false
+  },
+  "Bondade de Deus": {
+   "registered": true
+  },
+  "Castelo Forte": {
+   "registered": true
+  },
+  "Clamo Jesus": {
+   "registered": true
+  },
+  "Deus Está Perto de Nós": {
+   "registered": true
+  },
+  "Deus Forte": {
+   "registered": true
+  },
+  "Ele é Exaltado": {
+   "registered": true
+  },
+  "Em nome de Jesus": {
+   "registered": true
+  },
+  "Emaús": {
+   "registered": true
+  },
+  "Escape": {
+   "registered": true
+  },
+  "Estamos de Pé": {
+   "registered": true
+  },
+  "Eu Me Rendo (I Surrender)": {
+   "registered": true
+  },
+  "Eu Navegarei": {
+   "registered": false
+  },
+  "Eu Vou Construir": {
+   "registered": true
+  },
+  "Filho Do Deus Vivo": {
+   "registered": true
+  },
+  "Grande É O Senhor": {
+   "registered": true
+  },
+  "Grato Sou": {
+   "registered": true
+  },
+  "Grato Sou (I Thank God)": {
+   "registered": true
+  },
+  "Graça": {
+   "registered": true
+  },
+  "Graças Dou": {
+   "registered": true
+  },
+  "Graças Dou (PIBC)": {
+   "registered": true
+  },
+  "Jehova Jireh": {
+   "registered": true
+  },
+  "Jesus Em Tua Presença": {
+   "registered": true
+  },
+  "Jesus Filho de Deus": {
+   "registered": false
+  },
+  "Jesus é o Rei": {
+   "registered": false
+  },
+  "Jesus, O Plano Perfeito": {
+   "registered": true
+  },
+  "Louvor e Glória": {
+   "registered": true
+  },
+  "Louvor e Honra": {
+   "registered": true
+  },
+  "Lá": {
+   "registered": true
+  },
+  "Maranata": {
+   "registered": true
+  },
+  "Nada É Impossível": {
+   "registered": true
+  },
+  "Nossa Esperança": {
+   "registered": false
+  },
+  "Nosso Deus": {
+   "registered": true
+  },
+  "Nosso Deus é Poderoso": {
+   "registered": true
+  },
+  "Nuvem de Glória": {
+   "registered": true
+  },
+  "O Amor De Deus (Logo Eu)": {
+   "registered": true
+  },
+  "O Grande Eu Sou": {
+   "registered": true
+  },
+  "Ousado Amor": {
+   "registered": true
+  },
+  "Promessas": {
+   "registered": true
+  },
+  "Quebrantado": {
+   "registered": true
+  },
+  "Quem Dizes Que Eu Sou": {
+   "registered": true
+  },
+  "Quero Louvar-Te": {
+   "registered": false
+  },
+  "Quão Grande És Tu - HCC": {
+   "registered": true
+  },
+  "Rendido Estou": {
+   "registered": true
+  },
+  "Rendição": {
+   "registered": true
+  },
+  "Rude Cruz": {
+   "registered": true
+  },
+  "Salmos 34 + Provai e Vede": {
+   "registered": true
+  },
+  "Santo Pra Sempre": {
+   "registered": true
+  },
+  "Toma o Meu Coração": {
+   "registered": true
+  },
+  "Tu És Bom": {
+   "registered": true
+  },
+  "Tu És Deus (A Ele)": {
+   "registered": true
+  },
+  "Tu És Soberano": {
+   "registered": false
+  },
+  "Tua Graça Me Basta": {
+   "registered": true
+  },
+  "Tua Igreja Canta": {
+   "registered": true
+  },
+  "Tua Unção (Além do Véu)": {
+   "registered": true
+  },
+  "Tão Bom": {
+   "registered": false
+  },
+  "Vida aos Sepulcros": {
+   "registered": true
+  },
+  "Vitorioso És": {
+   "registered": true
+  },
+  "Vou Te Alegrar": {
+   "registered": true
+  },
+  "Vós Criaturas": {
+   "registered": true
+  },
+  "É o Teu Povo": {
+   "registered": true
+  },
+  "Único": {
+   "registered": true
+  }
+ },
+ "teams": [
+  {
+   "short": "Banda",
+   "members": [
+    "Pedro Henrique Soares",
+    "Fabian Frasson",
+    "João Pedro Alves",
+    "Ana Clara Scheppa",
+    "Edson Farias",
+    "Felipe Nunes",
+    "Eiji Taguti",
+    "Vitor Formiga",
+    "Eduardo Koury",
+    "Ronaldo Coutinho",
+    "Silas Campos",
+    "William Tomazini",
+    "Brayan Smith",
+    "Lucas Lourenço",
+    "Guilherme Vianna",
+    "Marcos Junior",
+    "Rafael Pratti",
+    "Matheu Costa",
+    "Bismarque Gomes"
+   ]
+  },
+  {
+   "short": "Vocal",
+   "members": [
+    "Ludmilla Alves",
+    "Thainara Ricarte",
+    "Lucimara Barros",
+    "Monica Simplicio",
+    "Drielle Pratti",
+    "Lívia Soares",
+    "Josy Marçal",
+    "Wellington Pizoni",
+    "Guilherme Vianna",
+    "Ronaldo Coutinho",
+    "Eneildo Lino",
+    "Max Vasconcellos",
+    "Anderson Paes",
+    "Katiana Taguti",
+    "Pollyanna Sá",
+    "Luziane Vicente",
+    "Thais Ricarte",
+    "Larissa Donadia",
+    "Renata Fernandes",
+    "Helena Santos",
+    "Flávia Vimercati",
+    "Cristiana Ferreira",
+    "Gilson Pinto",
+    "Mateus Scheppa",
+    "Rafael Ribeiro",
+    "Vinícius Batista",
+    "Paulo Vieira"
+   ]
+  }
+ ],
+ "excluded_teams_people": [
+  {
+   "date": "2026-08-30",
+   "name": "Wendell Barros",
+   "team": "Comunicação",
+   "position": "Som"
+  },
+  {
+   "date": "2026-09-27",
+   "name": "Wendell Barros",
+   "team": "Comunicação",
+   "position": "Som"
+  },
+  {
+   "date": "2026-10-04",
+   "name": "Wendell Barros",
+   "team": "Comunicação",
+   "position": "Som"
+  },
+  {
+   "date": "2026-10-11",
+   "name": "Wendell Barros",
+   "team": "Comunicação",
+   "position": "Som"
+  }
+ ],
+ "teams_without_members": [
+  "Comunicação",
+  "Pastor/Eclesiástico"
+ ],
+ "position_order": [
+  "Líder 1",
+  "Líder 2",
+  "MD",
+  "Violão",
+  "Guitarra",
+  "Baixo",
+  "Bateria",
+  "Teclado",
+  "Soprano",
+  "Contralto",
+  "Tenor"
+ ],
+ "team_positions": {
+  "Banda": [
+   "MD",
+   "Violão",
+   "Guitarra",
+   "Baixo",
+   "Bateria",
+   "Teclado"
+  ],
+  "Vocal": [
+   "Líder 1",
+   "Líder 2",
+   "Soprano",
+   "Contralto",
+   "Tenor"
+  ]
+ },
+ "review": [],
+ "warnings": []
+}
