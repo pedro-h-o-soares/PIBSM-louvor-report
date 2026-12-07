@@ -123,8 +123,6 @@ table.hm th.nmh{width:190px;position:sticky;left:0;z-index:2;background:#fff}
 table.hm td{padding:0;border:0;height:24px}
 table.hm td.nm{position:sticky;left:0;z-index:1;background:#fff;font-size:13px;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding-right:6px}
 table.hm td.nm.red{color:var(--red);font-weight:600}
-table.hm tr.hl td.nm{background:var(--goldbg);color:var(--goldt);font-weight:700;border-radius:6px}
-table.hm tr.hl .c{outline:2px solid var(--gold);outline-offset:1px}
 .c{height:24px;border-radius:5px;background:var(--tint);text-align:center;font-size:11px;line-height:24px;font-weight:600;color:var(--gd)}
 .c-S,.c-SS,.c-p{background:var(--lt)}
 .c-s{background:var(--g);color:#fff}

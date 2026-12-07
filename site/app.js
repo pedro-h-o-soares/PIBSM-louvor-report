@@ -59,7 +59,6 @@
       b.onclick = function () { F.team = b.dataset.team; F.pos = F.pos.filter(function (p) { return C.positionsFor(DATA, F.team).indexOf(p) >= 0; }); syncControls(); update(); };
     });
     var t; $('fq').oninput = function () { var v = this.value; clearTimeout(t); t = setTimeout(function () { F.q = v; update(); }, 120); };
-    $('fpend').onchange = function () { F.pend = this.checked; update(); };
     $('fclear').onclick = clearAll; $('fclear2').onclick = clearAll;
     $('ftoggle').onclick = function () {
       var open = !$('filters').classList.contains('open');
@@ -83,7 +82,7 @@
 
   function isDefault() {
     var d = C.defaults(DATA);
-    return F.from === d.from && F.to === d.to && F.team === 'Todos' && !F.pos.length && !F.q.trim() && F.pend;
+    return F.from === d.from && F.to === d.to && F.team === 'Todos' && !F.pos.length && !F.q.trim();
   }
 
   function curPreset() {
@@ -97,7 +96,7 @@
   }
 
   function syncControls() {
-    $('ffrom').value = F.from; $('fto').value = F.to; $('fq').value = F.q; $('fpend').checked = F.pend;
+    $('ffrom').value = F.from; $('fto').value = F.to; $('fq').value = F.q;
     $('fteam').querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.team === F.team); });
     var cp = curPreset();
     $('fpre').querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.preset === cp); });
@@ -113,7 +112,6 @@
     if (F.team !== 'Todos') parts.push('Time: ' + F.team);
     if (F.pos.length) parts.push('Posição: ' + F.pos.join(', '));
     if (F.q.trim()) parts.push('Pessoa: “' + F.q.trim() + '”');
-    if (!F.pend) parts.push('pendentes (?) não contados');
     return parts;
   }
   function periodActive() { var d = C.defaults(DATA); return F.from !== d.from || F.to !== d.to; }
@@ -145,7 +143,6 @@
     if (F.team !== 'Todos') o.team = F.team;
     if (F.pos.length) o.pos = F.pos;
     if (F.q.trim()) o.q = F.q.trim();
-    if (!F.pend) o.pend = false;
     var h = Object.keys(o).length ? '#' + encodeURIComponent(JSON.stringify(o)) : '';
     if (h !== location.hash) history.replaceState(null, '', location.pathname + location.search + h);
   }
@@ -164,7 +161,6 @@
     if (o.team === 'Banda' || o.team === 'Vocal') { if (DATA.team_positions[o.team]) F.team = o.team; }
     if (Array.isArray(o.pos)) F.pos = o.pos.filter(function (p, i, a) { return typeof p === 'string' && C.positionsFor(DATA, F.team).indexOf(p) >= 0 && a.indexOf(p) === i; });
     if (typeof o.q === 'string') F.q = o.q.slice(0, 60);
-    if (o.pend === false) F.pend = false;
   }
 
   /* ---------- helpers de desenho ---------- */
@@ -214,12 +210,12 @@
   });
   document.addEventListener('toggle', function (e) { var d = e.target; if (d.dataset && d.dataset.k) detOpen[d.dataset.k] = d.open; }, true);
 
-  function heat(el, rows, hlName) {
+  function heat(el, rows) {
     if (!rows.length) { $(el).innerHTML = EMPTY; return; }
     var L = M.labels;
     $(el).innerHTML = '<table class="hm" style="min-width:' + (190 + L.length * 44) + 'px"><thead><tr><th class="nmh" scope="col">Nome</th>' + L.map(function (l) { return '<th scope="col">' + l + '</th>'; }).join('') + '</tr></thead><tbody>' +
       rows.map(function (r) {
-        return '<tr' + (hlName && r.key === hlName ? ' class="hl"' : '') + '><td class="nm' + (r.red ? ' red' : '') + '" title="' + E(r.t || r.n) + '">' + E(r.n) + '</td>' +
+        return '<tr><td class="nm' + (r.red ? ' red' : '') + '" title="' + E(r.t || r.n) + '">' + E(r.n) + '</td>' +
           r.cells.map(function (c) { return '<td><div class="c ' + c[0] + '" title="' + E(c[1]) + '">' + c[2] + '</div></td>'; }).join('') + '</tr>';
       }).join('') + '</tbody></table>';
   }
@@ -243,13 +239,6 @@
     var k = M.kpi;
     $('kpis').innerHTML = [['domingos com dados', k.domingos], ['músicas diferentes', k.musicas], ['pessoas escaladas', k.pessoas], ['posições', k.posicoes], ['músicas por domingo', k.mediaMus], ['escalas por domingo', k.mediaPes]]
       .map(function (x) { return '<div class="kpi"><b>' + String(x[1]).replace('.', ',') + '</b><span>' + x[0] + '</span></div>'; }).join('');
-  }
-
-  function matchedName() { // exatamente uma pessoa corresponde à busca?
-    var q = C.norm(F.q); if (!q) return null;
-    var set = {};
-    DATA.sundays.forEach(function (s) { s.people.forEach(function (p) { if (C.norm(p.name).indexOf(q) >= 0) set[p.name] = 1; }); });
-    var k = Object.keys(set); return k.length === 1 ? k[0] : null;
   }
 
   function renderPeople() {
@@ -298,7 +287,7 @@
     // mapa
     heat('phm', M.pplHeat.map(function (r) {
       return { key: r.name, n: r.name, t: r.name + ' — ' + plural(r.served, 'domingo', 'domingos'), cells: r.cells.map(function (c) { return [c.kind ? 'c-' + c.kind : '', c.tip, c.g]; }) };
-    }), matchedName());
+    }));
     // sequências
     var PQ = [];
     M.pplHeat.forEach(function (r) { r.streaks.forEach(function (k) { PQ.push({ n: r.name, a: k[0], b: k[1], len: k[2] }); }); });
@@ -394,7 +383,7 @@
     DATA.sundays.forEach(function (s) {
       if (s.date < F.from || s.date > F.to) return;
       s.people.forEach(function (a) {
-        if (a.team !== t.short || !(a.status === 'S' || (a.status === '?' && F.pend))) return;
+        if (a.team !== t.short || !(a.status === 'S' || a.status === '?')) return;
         if (ok.length && ok.indexOf(a.position) < 0) return;
         var l = res[a.name] || (res[a.name] = []); if (l.indexOf(s.label) < 0) l.push(s.label);
       });
@@ -435,7 +424,7 @@
 
   function renderFoot() {
     var last = M.n ? M.labels[M.n - 1] : C.fmtShort(F.to);
-    $('foot').innerHTML = '<p>Até ' + E(last) + (M.n ? '/' + (M.days[M.n - 1].date.slice(0, 4)) : '') + '. “?” (pendente) ' + (F.pend ? 'conta como escalado' : 'não conta como escalado (filtro ativo)') + '; recusas (N) não contam. Inclui músicas lançadas como texto. Equipe de Som não incluída.</p>' +
+    $('foot').innerHTML = '<p>Até ' + E(last) + (M.n ? '/' + (M.days[M.n - 1].date.slice(0, 4)) : '') + '. “?” (pendente) conta como escalado; recusas (N) não contam. Inclui músicas lançadas como texto. Equipe de Som não incluída.</p>' +
       '<p>Sequência = domingos adjacentes. Posições conforme o Planning (Electric Guitar = Guitarra; Coral reclassificado em Tenor/Soprano/Contralto); demais times não incluídos. Sem dados — músicas: ' + E(M.nodataSongs.join(', ') || 'nenhum') + '; pessoas: ' + E(M.nodataPeople.join(', ') || 'nenhum') + ' (excluídos das médias).</p>';
   }
 
