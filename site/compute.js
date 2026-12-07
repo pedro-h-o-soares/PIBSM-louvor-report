@@ -192,7 +192,8 @@
             ? (b.nPos - a.nPos || a.name.localeCompare(b.name, 'pt-BR'))
             : (b.n - a.n || a.name.localeCompare(b.name, 'pt-BR'));
         });
-      var snm = Object.keys(cnt).filter(function (x) { return t.members.indexOf(x) < 0 && passQ(x); }).sort(function (a, b) { return a.localeCompare(b, 'pt-BR'); });
+      // Não membros que tocaram: com filtro de posição, só quem tem escala contada em posição selecionada.
+      var snm = Object.keys(cnt).filter(function (x) { return t.members.indexOf(x) < 0 && passQ(x) && (!posFiltered || (cntPos[x] || 0) > 0); }).sort(function (a, b) { return a.localeCompare(b, 'pt-BR'); });
       var unknownPos = posFiltered ? t.members.filter(function (m) { return !known(m).length && passQ(m); }).sort(function (a, b) { return a.localeCompare(b, 'pt-BR'); }) : [];
       return {
         short: t.short, positions: (data.team_positions[t.short] || []).slice(),

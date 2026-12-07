@@ -173,7 +173,7 @@ def py_metrics(f):
         mem = [m for m in elig if okq(m)]
         tms[t["short"]] = {
             "ns": sorted(m for m in mem if not hit(m)),
-            "snm": sorted(x for x in c if x not in t["members"] and okq(x)),
+            "snm": sorted(x for x in c if x not in t["members"] and okq(x) and (pos is None or cp[x] > 0)),
             "cnt": {m: [c[m], last.get(m), cp[m]] for m in mem},
             "sched": sum(1 for m in elig if hit(m)), "total": len(elig),
             "unk": sorted(m for m in t["members"] if pos is not None and not kn[m] and okq(m)),
@@ -220,6 +220,7 @@ CASES = {
     "um_domingo": {"from": "2026-10-04", "to": "2026-10-04"},
     "vocal_tenor": {"from": FIRST, "to": LAST, "team": "Vocal", "pos": ["Tenor"]},
     "todos_baixo": {"from": FIRST, "to": LAST, "pos": ["Baixo"]},
+    "todos_guitarra": {"from": FIRST, "to": LAST, "pos": ["Guitarra"]},
     "todos_soprano": {"from": FIRST, "to": LAST, "pos": ["Soprano"]},
     "todos_baixo_soprano": {"from": FIRST, "to": LAST, "pos": ["Baixo", "Soprano"]},
 }
@@ -259,6 +260,9 @@ def _team(case, short):
 
 
 _bx = _team("todos_baixo", "Banda")
+# não membros que tocaram, com filtro de posição (Jhonatas tocou Guitarra, não Baixo)
+if _bx["schedNotMember"] != [] or _team("todos_guitarra", "Banda")["schedNotMember"] != ["Jhonatas Almeida"]:
+    bad("posição", "não membros tocados por posição", _bx["schedNotMember"], _team("todos_guitarra", "Banda")["schedNotMember"])
 _baixo = sorted(n for n in {a["name"] for s in SUN for a in s["people"] if a["team"] == "Banda" and a["position"] == "Baixo" and a["status"] != "N"}
                 if n in next(t for t in data["teams"] if t["short"] == "Banda")["members"])
 if _baixo != ["Fabian Frasson", "Felipe Nunes", "João Pedro Alves", "Pedro Henrique Soares"]:

@@ -408,8 +408,8 @@
     var filtered = F.q.trim();
     $('teams').innerHTML = T.map(function (t) {
       var ns = t.notScheduled, key = 'dm-' + t.short.replace(/[^A-Za-z0-9]/g, '_'), dates = playedDates(t);
-      var notes = t.schedNotMember.map(function (x) {
-        return '<p><strong>' + E(x) + '</strong> tocou em ' + (dates[x] || []).map(E).join(', ') + ' sem estar cadastrado no time.</p>';
+      var notes = t.schedNotMember.filter(function (x) { return (dates[x] || []).length; }).map(function (x) {
+        return '<p><strong>' + E(x) + '</strong> tocou em ' + dates[x].map(E).join(', ') + ' sem estar cadastrado no time.</p>';
       }).join('');
       return '<section class="card tcard" aria-labelledby="h-' + key + '"><h2 id="h-' + key + '">' + E(t.short) + '</h2>' +
         '<div class="tnums"><div><b>' + t.total + '</b><span>cadastrados</span></div><div><b>' + t.scheduled + '</b><span>escalados</span></div><div><b class="r">' + (t.total - t.scheduled) + '</b><span>sem escala</span></div></div>' +
