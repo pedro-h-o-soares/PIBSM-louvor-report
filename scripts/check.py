@@ -118,7 +118,7 @@ def py_metrics(f):
         pl = [i for i, s in enumerate(S) if any(g["name"] == nm for g in s["songs"])]
         gaps = [sweeks(S[a]["date"], S[b]["date"]) for a, b in zip(pl, pl[1:])]
         st = streaks(pl)
-        sg[nm] = [len(pl), pl[0], pl[-1], max([x[2] for x in st], default=1), st, min(gaps) if gaps else None]
+        sg[nm] = [len(pl), pl[0], pl[-1], max([x[2] for x in st], default=1), st, max(gaps) if gaps else None]
     out["songs"] = sg
     pairs = {}
     for i, s in enumerate(S):
@@ -193,7 +193,7 @@ def py_metrics(f):
 
 
 def node_norm(m):
-    out = {"songs": {s["name"]: [s["count"], s["first"], s["last"], s["maxstreak"], s["streaks"], s["mingap"]] for s in m["songs"]}}
+    out = {"songs": {s["name"]: [s["count"], s["first"], s["last"], s["maxstreak"], s["streaks"], s["maxGap"]] for s in m["songs"]}}
     out["pairs"] = {f"{p['name']}|{p['pos']}": [p["sundays"], p["pend"], p["neg"], p["last"], p["weeks"], p["tag"]] for p in m["pairs"]}
     out["posTotals"] = m["posTotals"]
     out["persons"] = {r["name"]: r["total"] for r in m["persons"]}
@@ -311,7 +311,7 @@ if (ORACLE / "data_songs.json").exists():
         if s["registered"] == (nm in SJ["text_only"]):
             bad("oracle", "registered", nm)
         gaps = [sweeks(days[a], days[b]) for a, b in zip(pl, pl[1:])]
-        if (s["count"], s["first"], s["last"], s["mingap"]) != (len(pl), pl[0], pl[-1], min(gaps) if gaps else None):
+        if (s["count"], s["first"], s["last"], s["maxGap"]) != (len(pl), pl[0], pl[-1], max(gaps) if gaps else None):
             bad("oracle", "stats música", nm)
     red = sorted(s["name"] for s in M["songs"] if not s["registered"])
     exp_red = sorted(["A Ele A Glória", "Arde Outra Vez", "Eu Navegarei", "Jesus Filho de Deus", "Jesus é o Rei",

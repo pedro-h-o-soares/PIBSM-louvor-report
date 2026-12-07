@@ -357,7 +357,7 @@
       { h: 'Primeira', s: '1ª', num: 1, v: function (x) { return x.first; }, f: function (x) { return lab(x.first); } },
       { h: 'Última', s: 'Últ.', num: 1, v: function (x) { return x.last; }, f: function (x) { return lab(x.last); } },
       { h: 'Maior sequência (dom. seguidos)', s: 'Seq.', num: 1, v: function (x) { return x.maxstreak; }, f: function (x) { return x.maxstreak >= 2 ? '<span class="badge b-seq">' + x.maxstreak + '</span>' : x.maxstreak; } },
-      { h: 'Menor intervalo (sem.)', s: 'Int.', num: 1, v: function (x) { return x.mingap; }, f: function (x) { return x.mingap == null ? '-' : x.mingap; } }
+      { h: 'Maior intervalo (sem.)', s: 'Int.', num: 1, v: function (x) { return x.maxGap; }, f: function (x) { return x.maxGap == null ? '-' : x.maxGap; } }
     ], S);
     var Q = [];
     M.songs.forEach(function (s) { s.streaks.forEach(function (k) { Q.push({ n: s.name, reg: s.registered, a: k[0], b: k[1], len: k[2] }); }); });

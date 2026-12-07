@@ -89,7 +89,7 @@
         name: name, registered: !!(data.songs[name] && data.songs[name].registered), plays: p, count: pl.length,
         first: pl[0], last: pl[pl.length - 1],
         maxstreak: st.length ? Math.max.apply(null, st.map(function (x) { return x[2]; })) : 1,
-        streaks: st, mingap: gaps.length ? Math.min.apply(null, gaps) : null
+        streaks: st, maxGap: gaps.length ? Math.max.apply(null, gaps) : null
       };
     });
     var smax = songs.reduce(function (m, s) { return Math.max(m, s.count); }, 0);
