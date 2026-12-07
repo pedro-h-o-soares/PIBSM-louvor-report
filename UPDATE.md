@@ -73,6 +73,7 @@ Mensagem curta com: domingos adicionados, músicas novas, músicas novas não ca
 ## Armadilhas
 
 - `title` nulo nos planos; use a data.
+- `sort_date` vem em UTC (ex.: `2026-08-09T03:00:00Z`). Converta para America/Sao_Paulo antes de tirar a data, ou use o campo `dates` ("August 9, 2026").
 - Planos duplicados na mesma data: mesclar.
 - Nunca incluir planos futuros.
 - Apenas os times de `analysis_teams` entram na análise; os demais (ex.: Comunicação/Som) ficam em `excluded_teams_people`.
