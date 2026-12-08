@@ -1,4 +1,6 @@
-# Atualização mensal dos dados
+# Atualização dos dados
+
+> **A atualização agora é semanal e automática**: o workflow `.github/workflows/atualizar-dados.yml` (GitHub Actions, segundas 07:17 BRT) busca no Planning Center, roda `build_data.py` e `check.py` e publica. É o caminho principal (veja o README, "Atualização automática"). Se houver itens não classificados, ele abre a issue "Atualização de dados: itens para revisar" e não publica nada. **O procedimento abaixo (sessão do Claude) fica como plano B** (Actions fora do ar, token expirado) **e para resolver as pendências da issue** (passos 4 a 8; depois de classificar, basta rodar o workflow de novo).
 
 Procedimento para a sessão agendada do Claude (ferramentas MCP do Planning Center). Executar na raiz do repositório. Use sempre `python3 -I`.
 

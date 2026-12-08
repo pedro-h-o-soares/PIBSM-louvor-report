@@ -1,0 +1,166 @@
+name: Atualizar dados
+
+# Atualização semanal dos dados do Planning Center, sem Claude:
+# busca na API -> ingere em raw/ -> build_data -> check -> commit e push em main (o Netlify publica a partir de main).
+# Se houver itens não classificados ou o check falhar, NADA é commitado: abre/atualiza uma issue "dados".
+on:
+  schedule:
+    # O cron do GitHub Actions é sempre em UTC: 10:17 UTC = 07:17 em Brasília (BRT, UTC-3), toda segunda-feira.
+    - cron: "17 10 * * 1"
+  workflow_dispatch:
+    inputs:
+      today:
+        description: "Data de referência AAAA-MM-DD (opcional; padrão: hoje em America/Sao_Paulo)"
+        required: false
+        type: string
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: atualizar-dados
+  cancel-in-progress: false
+
+jobs:
+  atualizar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      GH_REPO: ${{ github.repository }}
+      ISSUE_TITLE: "Atualização de dados: itens para revisar"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      # check.py executa site/compute.js no Node
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Verificar segredos
+        env:
+          PCO_APP_ID: ${{ secrets.PCO_APP_ID }}
+          PCO_SECRET: ${{ secrets.PCO_SECRET }}
+        run: |
+          missing=""
+          [ -n "$PCO_APP_ID" ] || missing="$missing PCO_APP_ID"
+          [ -n "$PCO_SECRET" ] || missing="$missing PCO_SECRET"
+          if [ -n "$missing" ]; then
+            echo "::error::Segredo(s) ausente(s):$missing. Crie em Settings -> Secrets and variables -> Actions (veja o README, seção Atualização automática)."
+            exit 1
+          fi
+
+      - name: Testes offline
+        run: |
+          python3 -I scripts/test_ingest.py
+          python3 -I scripts/test_fetch.py
+
+      - name: Guardar estado anterior
+        run: cp site/data.json "$RUNNER_TEMP/prev-data.json"
+
+      - name: Buscar no Planning Center e ingerir
+        env:
+          PCO_APP_ID: ${{ secrets.PCO_APP_ID }}
+          PCO_SECRET: ${{ secrets.PCO_SECRET }}
+          TODAY: ${{ inputs.today }}
+        run: |
+          args=""
+          [ -n "$TODAY" ] && args="--today $TODAY"
+          python3 -I scripts/fetch_pco.py $args
+
+      - name: Gerar data.json
+        id: build
+        run: |
+          set +e
+          python3 -I scripts/build_data.py > "$RUNNER_TEMP/build.log" 2>&1
+          echo "status=$?" >> "$GITHUB_OUTPUT"
+          cat "$RUNNER_TEMP/build.log"
+
+      - name: Verificar (check.py)
+        id: check
+        run: |
+          set +e
+          if [ "${{ steps.build.outputs.status }}" != "0" ]; then echo "status=0" >> "$GITHUB_OUTPUT"; exit 0; fi
+          python3 -I scripts/check.py > "$RUNNER_TEMP/check.log" 2>&1
+          rc=$?
+          # só vale se terminou com "divergências: 0"
+          grep -q '^divergências: 0$' "$RUNNER_TEMP/check.log" || rc=1
+          echo "status=$rc" >> "$GITHUB_OUTPUT"
+          cat "$RUNNER_TEMP/check.log"
+
+      - name: Portão de classificação
+        id: gate
+        env:
+          TODAY: ${{ inputs.today }}
+        run: |
+          python3 -I scripts/review_issue.py gate \
+            --prev "$RUNNER_TEMP/prev-data.json" \
+            --build-status "${{ steps.build.outputs.status }}" --build-log "$RUNNER_TEMP/build.log" \
+            --check-status "${{ steps.check.outputs.status }}" --check-log "$RUNNER_TEMP/check.log" \
+            --today "$TODAY" \
+            --out "$RUNNER_TEMP/issue.md" --github-output "$GITHUB_OUTPUT"
+
+      - name: Resumo
+        run: |
+          if [ "${{ steps.build.outputs.status }}" = "0" ]; then
+            python3 -I scripts/review_issue.py summary --prev "$RUNNER_TEMP/prev-data.json" \
+              --blocked "${{ steps.gate.outputs.blocked }}" >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "## Atualização semanal dos dados" >> "$GITHUB_STEP_SUMMARY"
+            echo "Falha ao gerar data.json; ver a issue de revisão." >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Criar ou atualizar a issue de revisão
+        if: steps.gate.outputs.blocked == 'true' || steps.gate.outputs.info == 'true'
+        run: |
+          gh label create dados --description "Atualização de dados do louvor" --color 0E8A16 2>/dev/null || true
+          n=$(gh issue list --label dados --state open --search "\"$ISSUE_TITLE\" in:title" --json number,title \
+              --jq "map(select(.title == \"$ISSUE_TITLE\")) | .[0].number // empty")
+          if [ -n "$n" ]; then
+            gh issue edit "$n" --body-file "$RUNNER_TEMP/issue.md"
+            echo "Issue #$n atualizada." >> "$GITHUB_STEP_SUMMARY"
+          else
+            url=$(gh issue create --title "$ISSUE_TITLE" --label dados --body-file "$RUNNER_TEMP/issue.md")
+            echo "Issue criada: $url" >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Publicar (commit e push em main)
+        id: publish
+        if: steps.gate.outputs.blocked == 'false'
+        env:
+          TODAY: ${{ inputs.today }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A raw site/data.json
+          # generated_at muda toda semana; ignorado para só commitar quando houver mudança real
+          if git diff --cached --ignore-matching-lines='"generated_at"' --quiet; then
+            echo "Sem mudanças nos dados." | tee -a "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          d="$TODAY"; [ -n "$d" ] || d=$(TZ=America/Sao_Paulo date +%F)
+          git commit -m "dados: atualização semanal $d"
+          git push origin HEAD:main
+          echo "Publicado em main." >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Fechar a issue de revisão, se houver
+        if: steps.gate.outputs.blocked == 'false' && steps.gate.outputs.info == 'false'
+        run: |
+          n=$(gh issue list --label dados --state open --search "\"$ISSUE_TITLE\" in:title" --json number,title \
+              --jq "map(select(.title == \"$ISSUE_TITLE\")) | .[0].number // empty")
+          if [ -n "$n" ]; then
+            gh issue close "$n" --comment "Atualização concluída sem pendências (execução ${{ github.run_id }}). Fechando automaticamente."
+            echo "Issue #$n fechada." >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Sinalizar bloqueio
+        if: steps.gate.outputs.blocked == 'true'
+        run: |
+          echo "::warning::Atualização NÃO publicada: itens a revisar ou check falhou (veja a issue com o label dados)."
