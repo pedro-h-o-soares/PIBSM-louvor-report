@@ -1,8 +1,8 @@
 {
- "generated_at": "2026-12-07",
+ "generated_at": "2026-12-14",
  "period": {
   "first": "2026-08-09",
-  "last": "2026-12-06"
+  "last": "2026-12-13"
  },
  "sundays": [
   {
@@ -1323,6 +1323,112 @@
     "Ceia do Senhor",
     "Natal"
    ]
+  },
+  {
+   "date": "2026-12-13",
+   "label": "13/dez",
+   "title": "",
+   "songs": [
+    {
+     "name": "Deus Está Perto de Nós",
+     "linked": true
+    },
+    {
+     "name": "Digno É o Senhor",
+     "linked": true
+    },
+    {
+     "name": "Emanuel",
+     "linked": true
+    },
+    {
+     "name": "Filho Do Deus Vivo",
+     "linked": true
+    },
+    {
+     "name": "Louvor e Glória",
+     "linked": true
+    },
+    {
+     "name": "Meu Prazer",
+     "linked": true
+    },
+    {
+     "name": "Santo Pra Sempre",
+     "linked": true
+    }
+   ],
+   "people": [
+    {
+     "name": "Pedro Henrique Soares",
+     "team": "Banda",
+     "position": "MD",
+     "status": "S"
+    },
+    {
+     "name": "Bismarque Gomes",
+     "team": "Banda",
+     "position": "Violão",
+     "status": "S"
+    },
+    {
+     "name": "William Tomazini",
+     "team": "Banda",
+     "position": "Guitarra",
+     "status": "N"
+    },
+    {
+     "name": "Pedro Henrique Soares",
+     "team": "Banda",
+     "position": "Baixo",
+     "status": "S"
+    },
+    {
+     "name": "Eiji Taguti",
+     "team": "Banda",
+     "position": "Bateria",
+     "status": "S"
+    },
+    {
+     "name": "Guilherme Vianna",
+     "team": "Banda",
+     "position": "Teclado",
+     "status": "S"
+    },
+    {
+     "name": "Katiana Taguti",
+     "team": "Vocal",
+     "position": "Líder 1",
+     "status": "S"
+    },
+    {
+     "name": "Cristiana Ferreira",
+     "team": "Vocal",
+     "position": "Soprano",
+     "status": "S"
+    },
+    {
+     "name": "Flávia Vimercati",
+     "team": "Vocal",
+     "position": "Soprano",
+     "status": "S"
+    },
+    {
+     "name": "Pollyanna Sá",
+     "team": "Vocal",
+     "position": "Soprano",
+     "status": "S"
+    },
+    {
+     "name": "Josy Marçal",
+     "team": "Vocal",
+     "position": "Contralto",
+     "status": "S"
+    }
+   ],
+   "events": [
+    "Natal"
+   ]
   }
  ],
  "songs": {
@@ -1357,6 +1463,9 @@
    "registered": true
   },
   "Deus Forte": {
+   "registered": true
+  },
+  "Digno É o Senhor": {
    "registered": true
   },
   "Ele é Exaltado": {
@@ -1435,6 +1544,9 @@
    "registered": true
   },
   "Me Atraiu": {
+   "registered": true
+  },
+  "Meu Prazer": {
    "registered": true
   },
   "Nada Além Do Sangue": {
@@ -1710,7 +1822,9 @@
     "Katiana Taguti": [
      "Líder 1"
     ],
-    "Pollyanna Sá": [],
+    "Pollyanna Sá": [
+     "Soprano"
+    ],
     "Luziane Vicente": [
      "Soprano"
     ],
@@ -1728,6 +1842,7 @@
      "Soprano"
     ],
     "Flávia Vimercati": [
+     "Soprano",
      "Tenor"
     ],
     "Cristiana Ferreira": [
@@ -1814,7 +1929,6 @@
  },
  "review": [],
  "warnings": [
-  "membro sem posição conhecida: Banda Brayan Smith — defina em raw/config.json member_positions",
-  "membro sem posição conhecida: Vocal Pollyanna Sá — defina em raw/config.json member_positions"
+  "membro sem posição conhecida: Banda Brayan Smith — defina em raw/config.json member_positions"
  ]
 }

@@ -226,7 +226,7 @@ CASES = {
     "todos_soprano": {"from": FIRST, "to": LAST, "pos": ["Soprano"]},
     "todos_baixo_soprano": {"from": FIRST, "to": LAST, "pos": ["Baixo", "Soprano"]},
 }
-PRESETS = {"tudo": ("2026-08-09", 18), "mes": ("2026-11-08", 5), "3m": ("2026-09-13", 13), "ano": ("2026-08-09", 18)}
+PRESETS = {"tudo": ("2026-08-09", 19), "mes": ("2026-11-15", 5), "3m": ("2026-09-20", 13), "ano": ("2026-08-09", 19)}
 req = dict(CASES)
 for k in PRESETS:
     req["preset_" + k] = {"preset": k}
@@ -273,9 +273,9 @@ if (_bx["total"], _bx["scheduled"], _bx["notScheduled"], _bx["unknownPos"]) != (
     bad("posição", "Banda/Baixo", _bx["total"], _bx["scheduled"], _bx["notScheduled"], _bx["unknownPos"])
 _vt = _team("vocal_tenor", "Vocal")
 _vk = known_positions(next(t for t in data["teams"] if t["short"] == "Vocal"))
-if _vt["total"] != sum(1 for v in _vk.values() if "Tenor" in v) or _vt["unknownPos"] != ["Pollyanna Sá"]:
+if _vt["total"] != sum(1 for v in _vk.values() if "Tenor" in v) or _vt["unknownPos"] != []:
     bad("posição", "Vocal/Tenor", _vt["total"], _vt["unknownPos"])
-for _case, _team_n, _exp in (("defaults", "Banda", (20, 19, ["Brayan Smith"])), ("defaults", "Vocal", (27, 26, ["Pollyanna Sá"]))):
+for _case, _team_n, _exp in (("defaults", "Banda", (20, 19, ["Brayan Smith"])), ("defaults", "Vocal", (27, 27, []))):
     _x = _team(_case, _team_n)
     if (_x["total"], _x["scheduled"], _x["notScheduled"]) != _exp or _x["unknownPos"]:
         bad("sem filtro de posição", _team_n, _x["total"], _x["scheduled"], _x["notScheduled"], _x["unknownPos"])
