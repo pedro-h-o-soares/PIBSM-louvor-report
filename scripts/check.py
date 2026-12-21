@@ -226,7 +226,7 @@ CASES = {
     "todos_soprano": {"from": FIRST, "to": LAST, "pos": ["Soprano"]},
     "todos_baixo_soprano": {"from": FIRST, "to": LAST, "pos": ["Baixo", "Soprano"]},
 }
-PRESETS = {"tudo": ("2026-08-09", 19), "mes": ("2026-11-15", 5), "3m": ("2026-09-20", 13), "ano": ("2026-08-09", 19)}
+PRESETS = {"tudo": ("2026-08-09", 20), "mes": ("2026-11-22", 5), "3m": ("2026-09-27", 13), "ano": ("2026-08-09", 20)}
 req = dict(CASES)
 for k in PRESETS:
     req["preset_" + k] = {"preset": k}

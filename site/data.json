@@ -1,8 +1,8 @@
 {
- "generated_at": "2026-12-14",
+ "generated_at": "2026-12-21",
  "period": {
   "first": "2026-08-09",
-  "last": "2026-12-13"
+  "last": "2026-12-20"
  },
  "sundays": [
   {
@@ -1429,6 +1429,36 @@
    "events": [
     "Natal"
    ]
+  },
+  {
+   "date": "2026-12-20",
+   "label": "20/dez",
+   "title": "Apresentação do Musical de Natal",
+   "songs": [
+    {
+     "name": "Emanuel",
+     "linked": true
+    },
+    {
+     "name": "Gratidão",
+     "linked": true
+    },
+    {
+     "name": "Vitorioso És",
+     "linked": true
+    }
+   ],
+   "people": [
+    {
+     "name": "Ronaldo Coutinho",
+     "team": "Vocal",
+     "position": "Líder 1",
+     "status": "S"
+    }
+   ],
+   "events": [
+    "Musical de Natal"
+   ]
   }
  ],
  "songs": {
@@ -1499,6 +1529,9 @@
    "registered": true
   },
   "Grande É O Senhor": {
+   "registered": true
+  },
+  "Gratidão": {
    "registered": true
   },
   "Grato Sou": {

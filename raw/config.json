@@ -90,7 +90,8 @@
   "Entrega do Certificado do Discipulado",
   "Homenagem aos Diáconos",
   "Intervenção de Natal",
-  "MUSICAL"
+  "MUSICAL",
+  "Continuação do Musical"
  ],
  "non_song_patterns": [
   "^Música \\d+$"
